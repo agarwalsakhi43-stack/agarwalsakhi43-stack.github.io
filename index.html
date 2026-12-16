@@ -1,132 +1,1010 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Sakhi Agarwal | Personal Portfolio</title>
-
-    <meta name="description" content="The personal portfolio of Sakhi Agarwal, an Economics with Data Science student exploring business, markets and technology.">
-
+    <meta name="description" content="Explore Sakhi Agarwal’s portfolio: Economics with Data Science at Christ University, business strategy projects, financial analysis, leadership and interactive data visualisations.">
+    <meta name="author" content="Sakhi Agarwal">
+    <link rel="canonical" href="https://agarwalsakhi43-stack.github.io/">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sakhi Agarwal | Portfolio">
+    <meta property="og:title" content="Sakhi Agarwal | Economics, Data &amp; Business">
+    <meta property="og:description" content="Explore Sakhi Agarwal’s portfolio: Economics with Data Science at Christ University, business strategy projects, financial analysis, leadership and interactive data visualisations.">
+    <meta property="og:url" content="https://agarwalsakhi43-stack.github.io/">
+    <meta property="og:image" content="https://agarwalsakhi43-stack.github.io/images/sakhi-agarwal.jpg">
+    <meta property="og:image:alt" content="Portrait of Sakhi Agarwal">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Sakhi Agarwal | Economics, Data &amp; Business">
+    <meta name="twitter:description" content="Explore Sakhi Agarwal’s portfolio: Economics with Data Science at Christ University, business strategy projects, financial analysis, leadership and interactive data visualisations.">
+    <meta name="twitter:image" content="https://agarwalsakhi43-stack.github.io/images/sakhi-agarwal.jpg">
+    <meta name="twitter:image:alt" content="Portrait of Sakhi Agarwal">
+    <title>Sakhi Agarwal | Economics, Data &amp; Business</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Stage 4: leadership and achievements. Scoped to the new section. */
+        #impact { scroll-margin-top: 120px; }
+        #impact .impact-layout { display:grid; grid-template-columns:1.3fr 1fr; gap:22px; margin-top:32px; }
+        #impact .impact-feature { background:#142438; color:#F7F4ED; padding:clamp(24px,4vw,48px); min-width:0; }
+        #impact .impact-feature .eyebrow { color:#D2B780; }
+        #impact .impact-feature h3 { color:#F7F4ED; font-size:clamp(30px,4vw,46px); line-height:1.15; margin:14px 0; }
+        #impact .impact-feature p { color:#D0D8E1; line-height:1.8; }
+        #impact .impact-numbers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:30px 0; }
+        #impact .impact-numbers div { border-top:1px solid #817350; padding-top:14px; }
+        #impact .impact-numbers strong { font:normal clamp(26px,4vw,44px)/1.1 Georgia,serif; color:#D2B780; display:block; }
+        #impact .impact-numbers span { font-size:12px; color:#D0D8E1; display:block; margin-top:8px; }
+        #impact .impact-feature details { border-top:1px solid #596579; padding-top:16px; }
+        #impact .impact-feature summary { cursor:pointer; color:#F7F4ED; font-weight:600; }
+        #impact .impact-feature details p { margin-top:14px; font-size:14px; }
+        #impact .impact-stack { display:grid; gap:14px; min-width:0; }
+        #impact .impact-card { border:1px solid var(--border,#D8D1C3); padding:24px; background:rgba(182,155,96,.035); min-width:0; }
+        #impact .impact-card h3 { font-size:25px; margin:8px 0; color:var(--navy,#142438); }
+        #impact .impact-card p, #impact .award-copy p { color:var(--text,#586270); font-size:14px; line-height:1.75; }
+        #impact .impact-card .impact-amount { color:var(--dark-gold,#80683F); font:normal 42px Georgia,serif; display:block; margin:12px 0; }
+        #impact .campus-strip { margin-top:22px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+        #impact .award-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin-top:30px; }
+        #impact .award-card { border:1px solid var(--border,#D8D1C3); min-width:0; overflow:hidden; background:rgba(182,155,96,.025); }
+        #impact .award-image { display:block; aspect-ratio:16/10; background:#E6E1D6; overflow:hidden; }
+        #impact .award-image img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .35s ease; }
+        #impact .award-image.contain img { object-fit:contain; }
+        #impact .award-image:hover img { transform:scale(1.035); }
+        #impact .award-copy { padding:24px; }
+        #impact .award-copy h3 { font-size:clamp(24px,2.6vw,32px); color:var(--navy,#142438); margin:10px 0; line-height:1.2; }
+        #impact .award-copy details { margin-top:16px; border-top:1px solid var(--border,#D8D1C3); padding-top:14px; }
+        #impact .award-copy summary { cursor:pointer; font-size:13px; font-weight:600; color:var(--dark-gold,#80683F); }
+        #impact .award-copy details p { margin-top:12px; }
+        #impact .award-result { color:var(--dark-gold,#80683F); font-size:11px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; }
+        #impact a:focus-visible, #impact summary:focus-visible { outline:2px solid var(--gold,#B69B60); outline-offset:3px; }
+        @media(max-width:900px) { #impact .impact-layout {grid-template-columns:1fr;} }
+        @media(max-width:600px) { #impact .campus-strip, #impact .award-grid {grid-template-columns:1fr;} #impact .impact-card,#impact .award-copy {padding:20px;} #impact {scroll-margin-top:160px;} }
+        @media(prefers-reduced-motion:reduce) { #impact .award-image img {transition:none;} }
+
+        /* Stage 5: credential gallery */
+        #credentials { scroll-margin-top: 130px; }
+        #credentials .credential-feature { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; background:#142438; color:#F7F4ED; padding:clamp(22px,4vw,44px); margin:30px 0; }
+        #credentials .credential-feature h3 { color:#F7F4ED; font:normal clamp(28px,3.8vw,44px)/1.15 Georgia,serif; margin:12px 0; }
+        #credentials .credential-feature p { color:#D0D8E1; line-height:1.65; }
+        #credentials .credential-feature .eyebrow { color:#D2B780; }
+        #credentials .credential-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:22px 0; }
+        #credentials .credential-stats div { border-top:1px solid #817350; padding-top:12px; }
+        #credentials .credential-stats strong { display:block; color:#D2B780; font:normal clamp(21px,3vw,35px)/1.2 Georgia,serif; }
+        #credentials .credential-stats small { display:block; color:#D0D8E1; font-size:12px; margin-top:5px; }
+        #credentials .credential-image { display:block; background:#e7e2d9; overflow:hidden; aspect-ratio:16/11; }
+        #credentials .credential-image img { display:block; width:100%; height:100%; object-fit:contain; }
+        #credentials .credential-feature .credential-image { aspect-ratio:auto; padding:8px; background:#f7f4ed; }
+        #credentials .credential-feature .credential-image img {height:auto;}
+        #credentials .credential-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px;}
+        #credentials .credential-card {border:1px solid var(--border,#D8D1C3); background:rgba(182,155,96,.035); min-width:0; display:flex; flex-direction:column;}
+        #credentials .credential-card-copy {padding:21px; display:flex; flex-direction:column; flex:1; align-items:flex-start; gap:8px;}
+        #credentials .credential-card h3 { font:normal 25px/1.2 Georgia,serif; color:var(--navy,#142438); margin:0; }
+        #credentials .credential-card p {font-size:14px; line-height:1.6; color:var(--text,#586270); margin:0 0 8px;}
+        #credentials .credential-meta {color:var(--dark-gold,#80683F); font-size:10px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase;}
+        #credentials .credential-link {color:var(--dark-gold,#80683F); text-decoration:underline; text-underline-offset:4px; font-size:13px; font-weight:600; margin-top:auto;}
+        #credentials .credential-feature .credential-link {color:#D2B780;}
+        #credentials .credential-link:focus-visible,#credentials .credential-image:focus-visible {outline:2px solid #B69B60;outline-offset:3px;}
+        #credentials .credential-disclaimer {font-size:12px; color:var(--text,#586270); margin-top:20px; line-height:1.6;}
+        #credential-viewer { position:fixed; inset:0; margin:auto; max-width:min(94vw,1050px); width:100%; max-height:92vh; border:1px solid #B69B60; background:#142438; color:#F7F4ED; padding:18px; overflow:auto; }
+        #credential-viewer::backdrop {background:rgba(5,13,23,.82);}
+        #credential-viewer .viewer-bar {display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:12px;}
+        #credential-viewer h2 {font:normal 21px/1.3 Georgia,serif;color:#F7F4ED;margin:0;}
+        #credential-viewer button {background:#F7F4ED;color:#142438;border:0;padding:10px 15px;cursor:pointer;font:inherit;}
+        #credential-viewer img {display:block;width:auto;max-width:100%;max-height:72vh;object-fit:contain;margin:auto;background:#fff;}
+        @media(max-width:900px){#credentials .credential-feature{grid-template-columns:1fr;}#credentials .credential-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+        @media(max-width:600px){#credentials .credential-grid{grid-template-columns:1fr;}#credentials{scroll-margin-top:160px;}}
+    
+        /* Stage 6: project case studies */
+        #projects {scroll-margin-top:130px;}
+        #projects .work-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px;align-items:start;}
+        #projects .work-card {min-width:0;border:1px solid var(--border,#d8d1c3);background:rgba(182,155,96,.035);overflow:hidden;}
+        #projects .work-image {display:block;background:#e6e0d5;aspect-ratio:16/10;overflow:hidden;}
+        #projects .work-image img {width:100%;height:100%;display:block;object-fit:contain;}
+        #projects .work-copy {padding:clamp(18px,3vw,30px);}
+        #projects .work-copy h3 {font:normal clamp(25px,3vw,36px)/1.15 Georgia,serif;color:var(--navy,#142438);margin:12px 0;}
+        #projects .work-copy p {font-size:14px;line-height:1.75;color:var(--text,#586270);margin:0 0 12px;}
+        #projects .work-meta {color:var(--dark-gold,#80683f);font-size:11px;letter-spacing:1.4px;font-weight:700;text-transform:uppercase;}
+        #projects .work-metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0;}
+        #projects .work-metrics div {border-top:1px solid var(--border,#d8d1c3);padding-top:12px;}
+        #projects .work-metrics strong {display:block;font:normal clamp(24px,3vw,34px)/1.2 Georgia,serif;color:var(--dark-gold,#80683f);}
+        #projects .work-metrics small {font-size:11px;color:var(--text,#586270);}
+        #projects .work-copy details {border-top:1px solid var(--border,#d8d1c3);padding-top:14px;margin-top:18px;}
+        #projects .work-copy summary {cursor:pointer;color:var(--dark-gold,#80683f);font-weight:600;font-size:14px;}
+        #projects .work-copy details h4 {font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dark-gold,#80683f);margin:20px 0 8px;}
+        #projects .work-copy details p {margin-bottom:12px;}
+        #projects .work-link {display:inline-block;color:var(--dark-gold,#80683f);text-decoration:underline;text-underline-offset:4px;font-size:13px;font-weight:600;margin-top:10px;}
+        #projects .work-image:focus-visible,#projects summary:focus-visible,#projects .work-link:focus-visible {outline:2px solid var(--gold,#b69b60);outline-offset:-3px;}
+        #projects .mock-visual {background:#142438;color:#f7f4ed;aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,4vw,40px);gap:10px;}
+        #projects .mock-visual span {font-size:10px;letter-spacing:2px;color:#d2b780;}
+        #projects .mock-visual strong {font:normal clamp(30px,5vw,52px)/1.1 Georgia,serif;color:#f7f4ed;}
+        #projects .mock-visual svg {width:100%;height:55px;}
+        #projects .work-note {margin-top:24px;padding:22px;border:1px solid var(--border,#d8d1c3);}
+        #projects .work-note h3 {font:normal 25px Georgia,serif;color:var(--navy,#142438);margin:8px 0;}
+        #projects .work-note p {font-size:14px;line-height:1.7;color:var(--text,#586270);}
+        @media(max-width:700px){#projects .work-grid{grid-template-columns:1fr;}#projects{scroll-margin-top:160px;}}
+
+
+        /* Stage 7: evidence-based capabilities */
+        #skills, #skills #interests, #projects [id^="work-"] {scroll-margin-top:140px;}
+        #skills .skill-filters {display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 12px;}
+        #skills .skill-filters[hidden], #skills .skill-card[hidden] {display:none;}
+        #skills .skill-filter {font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--border,#d8d1c3);background:transparent;color:var(--navy,#142438);padding:10px 16px;}
+        #skills .skill-filter[aria-pressed="true"] {background:#142438;color:#f7f4ed;border-color:#b69b60;}
+        #skills .skill-filter:focus-visible, #skills a:focus-visible {outline:2px solid var(--gold,#b69b60);outline-offset:3px;}
+        #skills .skill-count {font-size:12px;color:var(--text,#586270);margin-bottom:20px;}
+        #skills .skill-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px;}
+        #skills .skill-card {border:1px solid var(--border,#d8d1c3);background:rgba(182,155,96,.035);padding:clamp(20px,3vw,30px);min-width:0;display:flex;flex-direction:column;align-items:flex-start;}
+        #skills .skill-number {font:normal 28px/1 Georgia,serif;color:var(--dark-gold,#80683f);margin-bottom:18px;}
+        #skills .skill-meta {font-size:10px;letter-spacing:1.3px;text-transform:uppercase;font-weight:700;color:var(--dark-gold,#80683f);}
+        #skills h3 {font:normal clamp(24px,2.7vw,32px)/1.18 Georgia,serif;color:var(--navy,#142438);margin:10px 0;}
+        #skills .skill-card p {color:var(--text,#586270);font-size:14px;line-height:1.7;margin:0 0 14px;}
+        #skills .skill-tags {display:flex;flex-wrap:wrap;gap:6px;margin:3px 0 22px;}
+        #skills .skill-tags span {padding:5px 9px;border:1px solid var(--border,#d8d1c3);color:var(--text,#586270);font-size:11px;}
+        #skills .skill-evidence {width:100%;margin-top:auto;padding-top:15px;border-top:1px solid var(--border,#d8d1c3);}
+        #skills .skill-evidence a {color:var(--dark-gold,#80683f);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px;display:inline-block;margin:6px 12px 0 0;}
+        #skills .skill-learning {margin-top:22px;padding:24px;border-left:3px solid #b69b60;background:rgba(182,155,96,.055);}
+        #skills .skill-learning p {font-size:14px;line-height:1.7;color:var(--text,#586270);margin-top:8px;}
+        #skills #interests {margin-top:44px;padding-top:32px;border-top:1px solid var(--border,#d8d1c3);}
+        @media(max-width:650px) {#skills .skill-grid {grid-template-columns:1fr;} #skills, #projects [id^="work-"] {scroll-margin-top:170px;}}
+    
+        /* Stage 8: consistent section width and editorial reflections */
+        #skills, #insights { box-sizing:border-box; width:min(100%, 1260px); max-width:1260px; margin-inline:auto; padding-inline:clamp(20px,4vw,56px); }
+        #skills .skill-grid { gap:22px; }
+        @media(min-width:1100px) { #skills .skill-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+        #insights { scroll-margin-top:140px; }
+        #insights .reflection-feature { display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;margin:32px 0 22px;padding:clamp(24px,4vw,44px);background:#142438;color:#f7f4ed; }
+        #insights .reflection-feature h3 { font:normal clamp(30px,4vw,46px)/1.16 Georgia,serif;color:#f7f4ed;margin:12px 0 18px; }
+        #insights .reflection-feature p {color:#d0d8e1;line-height:1.75;font-size:15px;}
+        #insights .reflection-feature .reflection-meta, #insights .reflection-feature a, #insights .reflection-feature summary { color:#d2b780; }
+        #insights .reflection-quote {border-left:1px solid #b69b60;padding:12px 0 12px 24px;font:italic clamp(26px,3vw,38px)/1.3 Georgia,serif;color:#e4cf9e;}
+        #insights .reflection-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start;}
+        #insights .reflection-card {border:1px solid var(--border,#d8d1c3);background:rgba(182,155,96,.035);padding:24px;min-width:0;}
+        #insights .reflection-meta {color:var(--dark-gold,#80683f);font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;}
+        #insights .reflection-card h3 {font:normal clamp(24px,2.5vw,31px)/1.2 Georgia,serif;color:var(--navy,#142438);margin:14px 0;}
+        #insights .reflection-card p {font-size:14px;line-height:1.75;color:var(--text,#586270);margin:0 0 12px;}
+        #insights details {margin-top:20px;padding-top:16px;border-top:1px solid var(--border,#d8d1c3);}
+        #insights .reflection-feature details {border-color:#596579;}
+        #insights summary, #insights a {color:var(--dark-gold,#80683f);font-size:13px;font-weight:600;cursor:pointer;}
+        #insights details p {margin:14px 0;}
+        #insights a {text-underline-offset:4px;}
+        #insights a:focus-visible,#insights summary:focus-visible {outline:2px solid #b69b60;outline-offset:4px;}
+        #insights .reflection-note {font-size:12px;line-height:1.7;color:var(--text,#586270);margin-top:22px;}
+        @media(max-width:1000px) {#insights .reflection-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
+        @media(max-width:700px) {#insights .reflection-feature,#insights .reflection-grid {grid-template-columns:1fr;} #insights {scroll-margin-top:170px;}}
+    
+        /* Stage 9: self-contained, illustrative portfolio laboratory */
+        #skills, #insights {width:100%; max-width:1440px; padding-inline:clamp(22px,6vw,100px);}
+        #market-lab {box-sizing:border-box;width:100%;background:#101e2f;color:#f7f4ed;padding:clamp(40px,6vw,80px) clamp(20px,9vw,140px);scroll-margin-top:140px;border-top:1px solid #34475b;}
+        #market-lab * {box-sizing:border-box;}
+        #market-lab h2 {font:normal clamp(32px,5vw,56px)/1.12 Georgia,serif;color:#f7f4ed;margin:12px 0 18px;}
+        #market-lab p {color:#c7d0db;font-size:14px;line-height:1.7;}
+        #market-lab .ml-kicker {color:#d2b780;letter-spacing:1.8px;font-size:11px;font-weight:700;text-transform:uppercase;}
+        #market-lab .ml-layout {display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:22px;margin-top:28px;align-items:start;}
+        #market-lab .ml-panel {border:1px solid #34475b;background:#142438;padding:clamp(16px,2.4vw,28px);min-width:0;}
+        #market-lab .ml-control {margin-bottom:22px;}
+        #market-lab label,#market-lab legend {color:#f7f4ed;font-weight:600;font-size:13px;display:block;margin-bottom:9px;}
+        #market-lab input[type=number] {width:100%;font:inherit;padding:10px;color:#f7f4ed;background:#101e2f;border:1px solid #536479;border-radius:0;}
+        #market-lab input[type=range] {width:100%;accent-color:#d2b780;}
+        #market-lab output {color:#d2b780;}
+        #market-lab fieldset {border:0;margin:0 0 22px;padding:0;min-width:0;}
+        #market-lab .ml-options {display:flex;flex-wrap:wrap;gap:6px;}
+        #market-lab button {font:inherit;font-size:12px;padding:9px 12px;border:1px solid #536479;background:transparent;color:#f7f4ed;cursor:pointer;}
+        #market-lab button[aria-pressed=true] {background:#d2b780;border-color:#d2b780;color:#101e2f;}
+        #market-lab :is(button,input,summary):focus-visible {outline:2px solid #d2b780;outline-offset:3px;}
+        #market-lab .ml-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:20px;}
+        #market-lab .ml-metrics div {border-top:1px solid #536479;padding-top:12px;min-width:0;}
+        #market-lab .ml-metrics span {display:block;font-size:11px;color:#c7d0db;}
+        #market-lab .ml-metrics strong {display:block;font:normal clamp(21px,3vw,32px)/1.2 Georgia,serif;color:#d2b780;margin:7px 0;overflow-wrap:anywhere;}
+        #market-lab svg {display:block;width:100%;height:auto;overflow:visible;}
+        #market-lab .ml-legend {display:flex;gap:18px;flex-wrap:wrap;color:#c7d0db;font-size:12px;margin:12px 0;}
+        #market-lab .ml-legend i {display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:6px;background:#d2b780;}
+        #market-lab .ml-legend .ml-bench {background:#91b6c7;}
+        #market-lab details {border-top:1px solid #34475b;margin-top:22px;padding-top:15px;}
+        #market-lab summary {color:#d2b780;cursor:pointer;font-size:13px;}
+        #market-lab .ml-data {overflow-x:auto;margin-top:12px;}
+        #market-lab table {width:100%;border-collapse:collapse;font-size:12px;color:#c7d0db;}
+        #market-lab th,#market-lab td {padding:7px;text-align:right;border-bottom:1px solid #34475b;white-space:nowrap;}
+        #market-lab th:first-child,#market-lab td:first-child{text-align:left;}
+        #market-lab .ml-note {font-size:12px;color:#c7d0db;margin-top:16px;}
+        @media(max-width:850px){#market-lab .ml-layout{grid-template-columns:1fr;}}
+        @media(max-width:420px){#market-lab .ml-metrics{grid-template-columns:1fr;}}
+        /* Stage 10: recruiter resources; preserve existing theme and navigation. */
+        #home .hero-buttons { flex-wrap:wrap; gap:10px; }
+        #contact .recruiter-links {display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center;}
+        #contact .recruiter-links a:focus-visible,#home .hero-buttons a:focus-visible{outline:2px solid #b69b60;outline-offset:4px;}
+    </style>
+
+    <style id="stage11-polish">
+      /* Visual polish only; existing data, cards and theme behaviour are retained. */
+      #portfolio-nav {z-index:100; overflow:visible; position:sticky; top:0; display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px clamp(20px,6vw,92px); box-sizing:border-box; min-height:76px;}
+      #portfolio-nav .nav-links {display:flex; align-items:center; flex-wrap:nowrap; gap:clamp(12px,2vw,30px); position:static; width:auto; margin:0; padding:0; background:transparent;}
+      #portfolio-nav .nav-links a {white-space:nowrap;}
+      #portfolio-nav .s11-profile {position:relative;}
+      #portfolio-nav .s11-profile-toggle, #portfolio-nav .s11-menu-toggle {font:inherit; font-size:14px; font-weight:600; color:var(--navy,#142438); background:transparent; border:1px solid transparent; padding:10px 8px; cursor:pointer; white-space:nowrap;}
+      #portfolio-nav .s11-menu-toggle {display:none;border-color:var(--border,#d8d1c3);}
+      #portfolio-nav .s11-profile-toggle {display:none;}
+      #portfolio-nav.s11-ready .s11-profile-toggle {display:block;}
+      #portfolio-nav .s11-profile-links {display:flex;gap:14px;}
+      #portfolio-nav.s11-ready .s11-profile-links {display:none;position:absolute;top:calc(100% + 10px);left:0;min-width:190px;flex-direction:column;gap:0;padding:8px;background:var(--s11-nav-surface,#f5f2ea);border:1px solid var(--border,#d8d1c3);box-shadow:0 14px 34px rgba(0,0,0,.12);}
+      #portfolio-nav.s11-ready .s11-profile.is-open .s11-profile-links {display:flex;}
+      #portfolio-nav .s11-profile-links a {display:block;padding:11px 12px;line-height:1.4;}
+      #portfolio-nav .s11-profile-links a:hover,#portfolio-nav .s11-profile-toggle:hover {background:rgba(182,155,96,.11);}
+      #portfolio-nav a:focus-visible,#portfolio-nav button:focus-visible {outline:2px solid #b69b60;outline-offset:4px;}
+      #portfolio-nav .nav-links a[aria-current="location"] {text-decoration:underline;text-decoration-color:#b69b60;text-underline-offset:6px;}
+      main > section[id], main [id^="work-"], #experience, #achievements, #interests {scroll-margin-top:105px;}
+      main > section.section:is(#projects,#about,#impact,#credentials,#skills,#insights) {box-sizing:border-box;width:min(100%,1320px);max-width:1320px;margin-inline:auto;padding:clamp(52px,6vw,94px) clamp(22px,5vw,62px);}
+      main > section.section .section-description {max-width:72ch;}
+      #skills .skill-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+      #insights .reflection-grid {gap:22px;}
+      #home .hero-buttons,#contact .recruiter-links {display:flex;flex-wrap:wrap;gap:12px;}
+      #projects .work-card,#impact .award-card,#credentials .credential-card,#skills .skill-card,#insights .reflection-card {transition:box-shadow .22s ease,border-color .22s ease,transform .22s ease;}
+      @media(hover:hover) and (pointer:fine){#projects .work-card:hover,#impact .award-card:hover,#credentials .credential-card:hover,#skills .skill-card:hover,#insights .reflection-card:hover {transform:translateY(-3px);border-color:#b69b60;box-shadow:0 10px 26px rgba(20,36,56,.09);}}
+      @media(max-width:1050px){#skills .skill-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
+      @media(max-width:850px){
+        #portfolio-nav {padding:14px 22px;min-height:64px;}
+        #portfolio-nav.s11-ready .s11-menu-toggle {display:block;}
+        #portfolio-nav.s11-ready .nav-links {display:none;position:absolute;inset:100% 0 auto;box-sizing:border-box;width:100%;max-height:calc(100dvh - 76px);overflow:auto;flex-direction:column;align-items:stretch;gap:3px;padding:12px 22px 22px;background:var(--s11-nav-surface,#f5f2ea);border-bottom:1px solid var(--border,#d8d1c3);box-shadow:0 12px 24px rgba(0,0,0,.10);}
+        #portfolio-nav.s11-ready.s11-menu-open .nav-links {display:flex;}
+        #portfolio-nav .nav-links > a,#portfolio-nav .nav-links > button,#portfolio-nav .s11-profile-toggle {display:block;text-align:left;padding:12px;width:100%;box-sizing:border-box;}
+        #portfolio-nav.s11-ready .s11-profile-links {position:static;min-width:0;box-shadow:none;border:0;padding:0 0 0 18px;background:transparent;}
+        #portfolio-nav:not(.s11-ready) {flex-wrap:wrap;}
+        #portfolio-nav:not(.s11-ready) .nav-links,#portfolio-nav:not(.s11-ready) .s11-profile-links {flex-wrap:wrap;}
+        main > section[id], main [id^="work-"],#experience,#achievements,#interests {scroll-margin-top:88px;}
+      }
+      @media(max-width:650px){#skills .skill-grid,#insights .reflection-grid {grid-template-columns:minmax(0,1fr);} #home .hero-buttons .button,#contact .recruiter-links .button {max-width:100%;white-space:normal;} }
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important;} #portfolio-nav *,#projects .work-card,#impact .award-card,#credentials .credential-card,#skills .skill-card,#insights .reflection-card {transition:none!important;} #home .orbit {animation:none!important;} }
+    </style>
+
+    <style id="stage12-motion">
+      /* Progressive enhancement: nothing is hidden while waiting for JS. */
+      #s12-progress {position:fixed;top:0;left:0;width:100%;height:3px;background:transparent;z-index:102;pointer-events:none;}
+      #s12-progress span {display:block;height:100%;width:100%;background:#b69b60;transform:scaleX(0);transform-origin:left center;}
+      #portfolio-nav .s11-profile-toggle.s12-current {text-decoration:underline;text-decoration-color:#b69b60;text-underline-offset:6px;}
+      #portfolio-nav.s12-scrolled {box-shadow:0 6px 20px rgba(10,22,37,.08);}
+      #s12-top {position:fixed;right:clamp(16px,3vw,36px);bottom:clamp(16px,3vw,36px);z-index:90;display:flex;align-items:center;gap:8px;padding:11px 14px;background:#142438;color:#f7f4ed;border:1px solid #b69b60;text-decoration:none;font:600 12px/1.3 system-ui,sans-serif;box-shadow:0 5px 18px rgba(10,22,37,.18);}
+      #s12-top[hidden] {display:none!important;}
+      #s12-top:focus-visible, main a:focus-visible, main button:focus-visible, main summary:focus-visible {outline:2px solid #b69b60;outline-offset:4px;}
+      #home .hero-buttons a, #contact .recruiter-links a {transition:transform .2s ease,box-shadow .2s ease;}
+      #projects .work-image img,#credentials .credential-image img {transition:transform .4s ease;}
+      @media(hover:hover) and (pointer:fine){
+        #home .hero-buttons a:hover,#contact .recruiter-links a:hover {transform:translateY(-2px);box-shadow:0 6px 14px rgba(20,36,56,.10);}
+        #projects .work-image:hover img,#credentials .credential-image:hover img {transform:scale(1.025);}
+        #s12-top:hover {background:#203a53;}
+      }
+      /* Reveal only on entry; no persistent opacity or transform. */
+      @keyframes s12-enter {from{opacity:.65;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+      @media(prefers-reduced-motion:no-preference){
+        .s12-enter {animation:s12-enter .55s cubic-bezier(.2,.7,.2,1) both;}
+        #portfolio-nav {transition:box-shadow .2s ease;}
+      }
+      @media(prefers-reduced-motion:reduce){
+        .s12-enter {animation:none!important;}
+        #home .hero-buttons a,#contact .recruiter-links a,#projects .work-image img,#credentials .credential-image img,#portfolio-nav {transition:none!important;}
+        #home .hero-buttons a:hover,#contact .recruiter-links a:hover,#projects .work-image:hover img,#credentials .credential-image:hover img {transform:none!important;}
+      }
+      @media(max-width:650px){#s12-top{padding:9px 11px;bottom:16px;right:16px;}}
+    </style>
+
+
+    <style id="stage13-responsive">
+      /* Mobile and tablet overrides; desktop identity is unchanged. */
+      @media(max-width:1050px){
+        #home .hero-content,#home .hero-visual,#about .about-layout > *,#data-lab .lab-grid > * {min-width:0;max-width:100%;}
+        #data-lab #economic-globe {display:block;width:100%;max-width:640px;height:auto;aspect-ratio:1;margin-inline:auto;}
+        #data-lab .country-buttons,#about .education-tags {display:flex;flex-wrap:wrap;gap:8px;}
+        #data-lab .metric-card {min-width:0;overflow-wrap:anywhere;}
+        #market-lab .ml-data {max-width:100%;overscroll-behavior-inline:contain;}
+        #portfolio-nav .s11-menu-toggle {min-height:44px;}
+      }
+      @media(max-width:850px){
+        #portfolio-nav {gap:12px;padding:10px clamp(16px,4vw,28px);min-height:64px;}
+        #portfolio-nav.s11-ready .nav-links {max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overscroll-behavior:contain;padding-bottom:max(22px,env(safe-area-inset-bottom));}
+        #portfolio-nav .nav-links a,#portfolio-nav .nav-links button {min-height:44px;}
+        #home {box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);gap:36px;width:100%;max-width:100%;min-height:0;height:auto;padding:44px clamp(20px,6vw,48px);margin-inline:auto;}
+        #home .hero-content {width:100%;margin:0;}
+        #home h1 {font-size:clamp(52px,10vw,90px);line-height:.99;letter-spacing:-.045em;overflow-wrap:anywhere;}
+        #home .hero-tagline {font-size:clamp(25px,5vw,38px);line-height:1.25;}
+        #home .hero-description {font-size:16px;line-height:1.7;max-width:60ch;}
+        #home .hero-visual {box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;width:min(100%,440px);height:auto;min-height:0;padding:12px 20px 22px;margin:0 auto;overflow:hidden;}
+        #home .portrait-frame {position:relative;width:min(100%,320px);height:auto;aspect-ratio:3/4;margin:0 auto;overflow:hidden;flex:none;}
+        #home .portrait-frame img {display:block;width:100%;height:100%;object-fit:cover;}
+        #home .orbit-system {max-width:100%;max-height:100%;pointer-events:none;}
+        #home .portrait-label {position:relative;inset:auto;margin:14px 0 0;text-align:center;}
+        #home .hero-buttons a,#contact .recruiter-links a {box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;}
+        main > .highlights {box-sizing:border-box;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:26px clamp(20px,5vw,40px);}
+        main > .highlights .highlight {min-width:0;overflow-wrap:anywhere;}
+        #about .about-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:24px;}
+        #about .about-statistics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+        #about .education-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+        #about .education-card,#about .stat-box {box-sizing:border-box;min-width:0;overflow-wrap:anywhere;}
+        #about .experience-details {min-width:0;overflow-wrap:anywhere;}
+        #about .experience-item summary {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;}
+        #about .expand-icon {flex-shrink:0;}
+        #data-lab {box-sizing:border-box;width:100%;max-width:100%;padding:48px clamp(20px,5vw,40px);}
+        #data-lab .lab-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:24px;}
+        #data-lab .globe-panel {box-sizing:border-box;width:100%;height:auto;min-height:0;padding:16px;}
+        #data-lab .globe-controls {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}
+        #data-lab .economy-panel {width:100%;}
+        #data-lab #country-name {font-size:clamp(36px,7vw,56px);overflow-wrap:anywhere;}
+        #data-lab .economic-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+        #data-lab .country-buttons button,#data-lab #globe-toggle,#market-lab button,#skills .skill-filter {min-height:44px;}
+        #market-lab input[type=number] {font-size:16px;min-height:44px;}
+        #market-lab input[type=range] {min-height:44px;}
+        #contact {box-sizing:border-box;width:100%;padding:48px clamp(20px,5vw,40px);}
+        #contact .email-link {overflow-wrap:anywhere;}
+        footer {box-sizing:border-box;gap:12px;flex-wrap:wrap;padding:24px clamp(20px,5vw,40px);}
+        main > section[id],main [id^="work-"],#experience,#achievements,#skills #interests {scroll-margin-top:84px;}
+      }
+      @media(max-width:600px){
+        main > section.section:is(#projects,#about,#impact,#credentials,#skills,#insights) {padding:44px 20px;}
+        main .section-heading, #about .journey-heading {font-size:clamp(32px,8.5vw,46px);line-height:1.12;overflow-wrap:anywhere;}
+        main .section-description,#data-lab .lab-description {font-size:15px;line-height:1.7;}
+        #home .hero-buttons,#contact .recruiter-links {display:grid;grid-template-columns:minmax(0,1fr);gap:10px;}
+        #home .hero-buttons a,#contact .recruiter-links a {width:100%;margin:0;}
+        main > .highlights {grid-template-columns:minmax(0,1fr);gap:20px;}
+        #about .education-grid {grid-template-columns:minmax(0,1fr);}
+        #about .education-card,#about .stat-box {padding:16px;}
+        #about .stat-box strong {font-size:clamp(25px,7vw,36px);}
+        #about .experience-timeline {padding-left:14px;}
+        #about .experience-item summary,#about .experience-body {padding:16px;}
+        #about .experience-item h3 {font-size:24px;}
+        #projects .work-metrics strong {font-size:clamp(21px,6vw,29px);overflow-wrap:anywhere;}
+        #impact .impact-feature,#credentials .credential-feature,#insights .reflection-feature {padding:20px;gap:18px;min-width:0;}
+        #impact .impact-numbers,#credentials .credential-stats {gap:8px;}
+        #credentials .credential-stats strong {font-size:clamp(19px,5.4vw,27px);overflow-wrap:anywhere;}
+        #insights .reflection-quote {margin:0;padding:10px 0 10px 14px;}
+        #skills .skill-evidence a,#credentials .credential-link,#projects .work-link {min-height:44px;display:inline-flex;align-items:center;}
+        main details > summary {min-height:44px;box-sizing:border-box;padding-block:10px;}
+        #data-lab,#market-lab {padding:44px 20px;}
+        #data-lab .economic-metrics {grid-template-columns:minmax(0,1fr);}
+        #data-lab .metric-card {padding:14px;}
+        #market-lab .ml-panel {padding:12px;}
+        #market-lab #ml-chart text {font-size:20px;}
+        #market-lab #ml-chart text:first-of-type {font-size:18px;}
+        #credential-viewer {box-sizing:border-box;width:calc(100% - 24px);max-width:calc(100% - 24px);max-height:90vh;max-height:90dvh;padding:12px;}
+        #credential-viewer .viewer-bar {gap:8px;align-items:flex-start;}
+        #credential-viewer h2 {font-size:17px;overflow-wrap:anywhere;min-width:0;}
+        #credential-viewer button {min-height:44px;white-space:nowrap;}
+        #credential-viewer img {max-height:68vh;max-height:68dvh;}
+        #s12-top {right:12px;bottom:max(12px,env(safe-area-inset-bottom));min-width:44px;min-height:44px;box-sizing:border-box;justify-content:center;font-size:20px;}
+        #s12-top span {display:none;}
+      }
+      @media(pointer:coarse){#home .orbit {animation:none!important;}}
+    </style>
+
+    <style id="stage14-accessibility">
+      .s14-skip {position:fixed;top:8px;left:12px;z-index:99999;padding:12px 18px;background:#142438;color:#fff!important;border:2px solid #D2B780;text-decoration:underline;transform:translateY(-180%);}
+      .s14-skip:focus {transform:none;outline:2px solid #fff;outline-offset:2px;}
+      :is(a,button,input,summary,canvas,[tabindex="0"]):focus-visible {outline:2px solid #80683f;outline-offset:4px;box-shadow:0 0 0 2px #fff;}
+      #portfolio-main {scroll-margin-top:120px;}
+      @media(max-width:850px){#portfolio-main{scroll-margin-top:90px;}}
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important;}.s14-skip{transition:none!important;}}
+    </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://agarwalsakhi43-stack.github.io/", "name": "Sakhi Agarwal | Economics, Data & Business", "mainEntity": {"@type": "Person", "name": "Sakhi Agarwal", "url": "https://agarwalsakhi43-stack.github.io/", "image": "https://agarwalsakhi43-stack.github.io/images/sakhi-agarwal.jpg", "description": "Economics with Data Science undergraduate at Christ University, Bengaluru.", "sameAs": ["https://www.linkedin.com/in/sakhi-agarwal-202068216/", "https://github.com/agarwalsakhi43-stack"]}}</script>
 </head>
-
 <body>
-
-    <!-- Navigation -->
-    <header>
-        <nav class="navbar">
-            <a href="#" class="logo">SA.</a>
-
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#interests">Interests</a>
-                <a href="#contact">Contact</a>
+    <a class="s14-skip" href="#portfolio-main">Skip to main content</a>
+    <div id="s12-progress" aria-hidden="true"><span></span></div>
+    <!-- NAVIGATION -->
+    <header class="navbar" id="portfolio-nav">
+        <a href="#home" class="logo" aria-label="Sakhi Agarwal — Home">SA<span>.</span></a>
+        <button class="s11-menu-toggle" type="button" aria-controls="portfolio-links" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+        <nav class="nav-links" id="portfolio-links" aria-label="Main navigation">
+            <div class="s11-profile">
+                <button class="s11-profile-toggle" type="button" aria-controls="profile-links" aria-expanded="false">My Profile <span aria-hidden="true">⌄</span></button>
+                <div class="s11-profile-links" id="profile-links">
+                    <a href="#about">My Journey</a>
+                    <a href="#impact">Impact</a>
+                    <a href="#credentials">Credentials</a>
+                    <a href="#skills">Skills</a>
+                </div>
             </div>
+            <a href="#projects">Projects</a>
+            <a href="#data-lab">Data Lab</a>
+            <a href="#insights">Insights</a>
+            <a href="#contact" class="nav-button">Connect ↗</a>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">☾ Dark</button>
         </nav>
     </header>
 
-    <!-- Homepage introduction -->
-    <main>
-        <section class="hero">
-
-            <p class="eyebrow">
-                ECONOMICS · DATA · IDEAS
-            </p>
-
-            <h1>
-                Curious about the world,<br>
-                interested in the ideas<br>
-                that move it.
-            </h1>
-
-            <p class="intro">
-                I'm Sakhi, an Economics with Data Science student
-                at Christ University. I enjoy exploring how businesses
-                grow, how markets behave, and how technology changes
-                the way we understand the world.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="#about" class="button-primary">
-                    Explore my journey
-                </a>
-
-                <a href="https://linkedin.com/in/sakhi-agarwal-202068216"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="button-secondary">
-                    LinkedIn ↗
-                </a>
+    <main id="portfolio-main" tabindex="-1">
+        <!-- HOMEPAGE -->
+        <section class="hero" id="home" tabindex="-1">
+            <div class="hero-content">
+                <p class="eyebrow">ECONOMICS / DATA / BUSINESS</p>
+                <h1>Sakhi<br>Agarwal<span>.</span></h1>
+                <h2 class="hero-tagline">Curiosity meets analysis.</h2>
+                <p class="hero-description">I'm an Economics with Data Science student at Christ University, exploring how markets behave, businesses grow and data transforms the way we make decisions.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="button primary">Explore my work ↗</a>
+                    <a href="Sakhi_Agarwal_Resume.pdf" class="button secondary" download>Download résumé ↓</a>
+                    <a href="https://linkedin.com/in/sakhi-agarwal-202068216" target="_blank" rel="noopener noreferrer" class="button secondary">LinkedIn ↗</a>
+                </div>
+                <p class="hero-location">BENGALURU, INDIA · CLASS OF 2028</p>
             </div>
-
-            <p class="location">
-                BENGALURU, INDIA · CLASS OF 2028
-            </p>
-
-        </section>
-
-        <!-- About section -->
-        <section id="about" class="content-section">
-            <p class="eyebrow">01 — ABOUT ME</p>
-
-            <h2>A little about my journey.</h2>
-
-            <p>
-                I'm interested in understanding the connections
-                between economics, business, technology and data.
-                Through academic work, practical experiences and
-                student initiatives, I'm continuously exploring
-                new ideas and learning how to put them into practice.
-            </p>
-        </section>
-
-        <!-- Interests section -->
-        <section id="interests" class="content-section">
-            <p class="eyebrow">02 — CURRENT INTERESTS</p>
-
-            <h2>Things I'm curious about.</h2>
-
-            <div class="interest-list">
-                <span>Business & Strategy</span>
-                <span>Financial Markets</span>
-                <span>Economics & Research</span>
-                <span>Data & Technology</span>
-                <span>Entrepreneurship</span>
+            <div class="hero-visual">
+                <div class="orbit-system" aria-hidden="true">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit orbit-three"></div>
+                    <div class="orbit orbit-four"></div>
+                </div>
+                <div class="portrait-frame">
+                    <img fetchpriority="high" loading="eager" decoding="async" src="images/sakhi-agarwal.jpg" alt="Professional photograph of Sakhi Agarwal">
+                </div>
+                <div class="portrait-label">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    Always learning. Always exploring.
+                </div>
             </div>
         </section>
 
-        <!-- Contact section -->
-        <section id="contact" class="content-section">
-            <p class="eyebrow">03 — GET IN TOUCH</p>
-
-            <h2>Let's connect.</h2>
-
-            <p>
-                Always open to interesting conversations,
-                collaborations and opportunities to learn.
-            </p>
-
-            <a href="mailto:sakhiagarwal2015@gmail.com">
-                sakhiagarwal2015@gmail.com ↗
-            </a>
+        <!-- PROFESSIONAL HIGHLIGHTS -->
+        <section class="highlights" aria-label="Professional highlights">
+            <div class="highlight">
+                <span>01 / EDUCATION</span>
+                <h3>Christ University</h3>
+                <p>Economics with Data Science</p>
+            </div>
+            <div class="highlight">
+                <span>02 / GRADUATION</span>
+                <h3>Class of 2028</h3>
+                <p>Undergraduate Student</p>
+            </div>
+            <div class="highlight">
+                <span>03 / LEADERSHIP</span>
+                <h3>ECODE</h3>
+                <p>Overall Head</p>
+            </div>
         </section>
 
+        <!-- FEATURED PROJECTS -->
+        <section class="section projects-section" id="projects">
+<p class="eyebrow">01 — SELECTED WORK</p><h2 class="section-heading">Ideas into action.</h2><p class="section-description">Selected projects across economics, strategy, analytics and entrepreneurship. Explore the challenge, the approach and the lessons behind each one.</p><div class="work-grid"><article class="work-card" id="work-auresta"><a class="work-image" href="projects-media/auresta.jpg" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="projects-media/auresta.jpg" alt="Auresta product introduction and homepage preview"></a><div class="work-copy"><div class="work-meta">Digital business systems · Team project</div><h3>Auresta</h3><p>An event marketplace prototype that connects vendor discovery, budgeting and booking workflows.</p><div class="work-metrics"><div><strong>3</strong><small>Core planning workflows</small></div><div><strong>Prototype</strong><small>Academic project</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Event planning often requires customers to coordinate vendors, compare prices and manage bookings across disconnected channels.</p><h4>Our approach</h4><p>Our team designed a unified experience for vendor discovery, package comparison, customised event planning and booking tracking, with separate customer, vendor and admin views.</p><h4>Outcome & learning</h4><p>A working academic prototype illustrated how business processes and user needs can be connected within one digital system. Vendor listings, bookings and dashboard metrics are demonstration content, not evidence of commercial activity.</p><h4>Team</h4><p>Collaborated with Raghav Gupta, Ria Sharma, Anushka Ajmera and Avana Paik for the Digital Business Systems project.</p><a class="work-link" href="projects-media/auresta-features.jpg" target="_blank" rel="noopener noreferrer">View product features ↗</a><br><a class="work-link" href="https://lnkd.in/dpVCPeAx" target="_blank" rel="noopener noreferrer">Explore prototype (external) ↗</a></details></div></article><article class="work-card" id="work-ledgers"><a class="work-image" href="projects-media/ledgers-presentation.jpg" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="projects-media/ledgers-presentation.jpg" alt="Presentation of the business what-if calculator in Excel"></a><div class="work-copy"><div class="work-meta">Business intelligence · First place · 2026</div><h3>Ledgers to Insights</h3><p>An Excel-based business performance dashboard built for a small-business dashboard design competition.</p><div class="work-metrics"><div><strong>2,000</strong><small>Enrollment records analysed</small></div><div><strong>4</strong><small>What-if scenarios</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Make complex sales and financial information useful to a business owner, rather than simply presenting more charts.</p><h4>Our approach</h4><p>Our team built an Excel workbook with interactive filters, pivot tables, business indicators, recommendations and a scenario calculator covering refund recovery, revenue targets, discounts and counselor coaching.</p><h4>Outcome & learning</h4><p>Our team won first place. The project reinforced the importance of decision-oriented analysis and accessible dashboard design.</p><h4>Team & data</h4><p>Collaborated with Raghav Gupta and Anushka Ajmera. The source of the underlying competition dataset and permission to redistribute it have not yet been confirmed; raw data and financial projections are not published here.</p></details></div></article><article class="work-card" id="work-mockstreet"><div class="mock-visual" aria-label="Illustrative market simulation graphic"><span>ECODE / SIMULATION DESIGN</span><strong>MockStreet.</strong><svg viewBox="0 0 360 55" preserveAspectRatio="none" aria-hidden="true"><path d="M0 39L35 22 65 35 95 12 130 30 160 45 200 18 240 29 275 6 310 27 360 10" stroke="#D2B780" stroke-width="2" fill="none"/></svg><span>ILLUSTRATION · NOT TRADING RESULTS</span></div><div class="work-copy"><div class="work-meta">Financial markets · ECODE team project</div><h3>MockStreet</h3><p>A paper-trading simulation developed for Venture Wars to teach decision-making under changing market conditions.</p><div class="work-metrics"><div><strong>18</strong><small>Trading rounds</small></div><div><strong>20</strong><small>Companies simulated</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Create a practical market experience for first-year students rather than a conventional quiz.</p><h4>Our approach</h4><p>As Overall Head of ECODE, I led Venture Wars planning and co-designed MockStreet with the team. We developed fictional market-moving news, information auctions, judging criteria and live case-study rounds.</p><h4>Outcome & learning</h4><p>The simulation ran as part of a two-day startup strategy competition. We adapted the format when components needed rebuilding close to execution. All trades and market events were simulated.</p></details></div></article><article class="work-card" id="work-cravico"><a class="work-image" href="portfolio-media/cravico.jpg" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="portfolio-media/cravico.jpg" alt="Cravico branded snack product prototype"></a><div class="work-copy"><div class="work-meta">FMCG venture concept · Third place</div><h3>Cravico</h3><p>A healthier snacking concept built around traditional grains, taste and modern flavours.</p><div class="work-metrics"><div><strong>3rd</strong><small>Innopitch, Nov 2025</small></div><div><strong>FMCG</strong><small>Venture concept</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Make convenient snacks that appeal to consumers on taste as well as ingredient choices.</p><h4>Our approach</h4><p>Our team built a product sample, calculated cost of goods sold and developed a pitch. At InnoWave we offered samples to other students and gathered informal feedback.</p><h4>Outcome & learning</h4><p>We placed third at Innopitch and received encouraging early feedback. We did not secure the hoped-for funding at InnoWave; product sampling was informal and does not establish commercial demand.</p><h4>Team</h4><p>Collaborated with Raghav Gupta and Ria Sharma.</p></details></div></article><article class="work-card" id="work-crash"><a class="work-image" href="portfolio-media/crash-crusaders.jpg" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="portfolio-media/crash-crusaders.jpg" alt="ECOTHON team with trophy and certificate"></a><div class="work-copy"><div class="work-meta">Entrepreneurship · First place · ECOTHON 2025</div><h3>Crash Crusaders</h3><p>A three-hour gifting business challenge at Jain University, focused on quick sourcing and customer-first selling.</p><div class="work-metrics"><div><strong>₹2,886</strong><small>Team revenue</small></div><div><strong>5.6×</strong><small>Revenue / ₹515 invested</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Start with ₹500 in seed money and build a real business within three hours.</p><h4>Our approach</h4><p>We sourced earrings and flowers, assembled decorative gifts and bookmarks, and used complimentary coffee and sugar to encourage customer conversations. We reinvested ₹15.</p><h4>Outcome & learning</h4><p>Our team secured first place. We generated ₹2,886 of revenue on ₹515 of total investment; the ratio measures revenue relative to capital, not profit or investment return.</p><h4>Team</h4><p>Collaborated with Ria Sharma and Raghav Gupta.</p></details></div></article><article class="work-card" id="work-campuskit"><a class="work-image" href="projects-media/campuskit.jpg" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="projects-media/campuskit.jpg" alt="CampusKit team presenting the student software concept"></a><div class="work-copy"><div class="work-meta">Rapid product development · Flip The Fund</div><h3>CampusKit</h3><p>A student-focused software prototype built overnight to tackle everyday academic and productivity problems.</p><div class="work-metrics"><div><strong>Overnight</strong><small>Prototype build</small></div><div><strong>₹500</strong><small>Challenge seed budget</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Students manage attendance, grades, productivity and professional profiles across multiple tools.</p><h4>Our approach</h4><p>Our team created a software prototype bringing attendance calculation, CGPA tracking, productivity insights and a LinkedIn profile checker together.</p><h4>Outcome & learning</h4><p>We did not advance because our pitch omitted the required slide explaining the ₹500 budget. The experience taught me that execution includes clear communication and meeting the requirements of a business challenge.</p><h4>Team</h4><p>Collaborated with Ria Sharma and Raghav Gupta.</p></details></div></article></div><aside class="work-note"><div class="work-meta">FINANCE / AI · PROJECT OVERVIEW</div><h3>AI-Powered Trading Signal Platform</h3><p>Exploring the intersection of artificial intelligence and financial markets. A detailed case study and supporting materials are not yet included.</p></aside></section>
+
+        <!-- ABOUT ME, EDUCATION AND PROFESSIONAL EXPERIENCE -->
+        <section class="section about-section" id="about">
+            <p class="eyebrow">02 — THE PERSON BEHIND THE WORK</p>
+            <div class="about-layout">
+                <div class="about-story">
+                    <h2 class="section-heading">Beyond the numbers.</h2>
+                    <p class="about-tagline">Economics. Strategy. Curiosity.</p>
+                    <p>I'm Sakhi Agarwal, a B.Sc. Economics with Data Science student at CHRIST (Deemed to be University), Bengaluru.</p>
+                    <p>I'm fascinated by how businesses make decisions, how markets respond to change, and how data can turn complex problems into meaningful insights.</p>
+                    <p>Through internships in business development, market research and trade analysis, alongside entrepreneurial projects and campus leadership, I have been exploring the practical intersection of economics, business and technology.</p>
+                    <p>My current professional interests lie in management consulting, business strategy, financial analysis and data-driven decision-making.</p>
+                </div>
+                <div class="about-statistics">
+                    <div class="stat-box"><strong>04</strong><span>Internship experiences</span></div>
+                    <div class="stat-box"><strong>Top 5%</strong><span>NPTEL academic distinction</span></div>
+                    <div class="stat-box"><strong>03</strong><span>First-place achievements</span></div>
+                    <div class="stat-box"><strong>₹1.5L</strong><span>NGO fundraising initiative</span></div>
+                </div>
+            </div>
+
+            <!-- EDUCATION -->
+            <div class="education-block">
+                <p class="eyebrow">ACADEMIC FOUNDATION</p>
+                <h2 class="journey-heading">Education.</h2>
+                <div class="education-grid">
+                    <article class="education-card">
+                        <span class="journey-date">2025 — 2028 (EXPECTED)</span>
+                        <h3>Christ University</h3>
+                        <p class="education-degree">B.Sc. Economics with Data Science</p>
+                        <p>Bannerghatta Road Campus, Bengaluru, India</p>
+                        <div class="education-tags">
+                            <span>Economics</span><span>Data Science</span><span>Research</span><span>Business</span>
+                        </div>
+                    </article>
+                    <article class="education-card">
+                        <span class="journey-date">SCHOOL EDUCATION</span>
+                        <h3>Wynberg Allen School</h3>
+                        <p class="education-degree">ISC — Class XII, 2025</p>
+                        <p>ICSE — Class X, 2023</p>
+                        <div class="education-tags">
+                            <span>Leadership</span><span>Public Speaking</span><span>Social Impact</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- PROFESSIONAL EXPERIENCE -->
+            <div class="experience-block" id="experience">
+                <p class="eyebrow">LEARNING THROUGH EXPERIENCE</p>
+                <h2 class="journey-heading">My professional journey.</h2>
+                <p class="section-description">Exploring business beyond the classroom through research, international trade, financial markets and practical experience.</p>
+                <div class="experience-timeline">
+                    <details class="experience-item">
+                        <summary>
+                            <div class="experience-details">
+                                <span class="journey-date">AUGUST 2026 · REMOTE</span>
+                                <h3>BodyBot UK</h3>
+                                <p>Business Development Associate Intern</p>
+                            </div>
+                            <span class="expand-icon" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="experience-body">
+                            <p>Completed onboarding and training in B2B sales, prospecting and CRM management in the context of BodyBot's UK market entry.</p>
+                            <div class="education-tags"><span>B2B Sales</span><span>CRM</span><span>Prospecting</span></div>
+                        </div>
+                    </details>
+                    <details class="experience-item">
+                        <summary>
+                            <div class="experience-details">
+                                <span class="journey-date">MAY 2026 · MORADABAD</span>
+                                <h3>Shree Sai De Art</h3>
+                                <p>Business Development &amp; Market Research Intern</p>
+                            </div>
+                            <span class="expand-icon" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="experience-body">
+                            <p>Conducted market research and supported business development for an export house operating across stainless steel, brass, aluminium and glass product lines.</p>
+                            <div class="education-tags"><span>Market Research</span><span>Exports</span><span>Business Development</span></div>
+                        </div>
+                    </details>
+                    <details class="experience-item">
+                        <summary>
+                            <div class="experience-details">
+                                <span class="journey-date">APRIL 2026 · CHANDAUSI</span>
+                                <h3>Ashish Exports</h3>
+                                <p>Business Research &amp; Trade Analysis Intern</p>
+                            </div>
+                            <span class="expand-icon" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="experience-body">
+                            <p>Analysed export trade operations for a manufacturer of menthol crystals, peppermint oil and essential oils, with exposure to international trade with China.</p>
+                            <div class="education-tags"><span>International Trade</span><span>Business Research</span><span>Export Operations</span></div>
+                        </div>
+                    </details>
+                    <details class="experience-item">
+                        <summary>
+                            <div class="experience-details">
+                                <span class="journey-date">2023 — 2024</span>
+                                <h3>Krishna Stock Management</h3>
+                                <p>Intern</p>
+                            </div>
+                            <span class="expand-icon" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="experience-body">
+                            <p>Analysed market trends and managed a simulated investment portfolio, developing foundational skills in financial planning, portfolio management and risk assessment.</p>
+                            <div class="education-tags"><span>Financial Markets</span><span>Portfolio Management</span><span>Risk Assessment</span></div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- LEADERSHIP, SOCIAL IMPACT AND ACHIEVEMENTS -->
+        <section class="section" id="impact" aria-labelledby="impact-heading">
+            <p class="eyebrow">03 — LEADERSHIP &amp; IMPACT</p>
+            <h2 class="section-heading" id="impact-heading">Making ideas happen.</h2>
+            <p class="section-description">From organising student experiences to working with teams and contributing to my community, these are some of the ways I have learned to lead.</p>
+            <div class="impact-layout">
+                <article class="impact-feature">
+                    <p class="eyebrow">CHRIST UNIVERSITY · MARCH 2026 – PRESENT</p>
+                    <h3>Overall Head — ECODE</h3>
+                    <p>As Overall Head of the Economics and Data Science Club, I led the planning and execution of Venture Wars, a startup strategy competition designed to help first-year students experience entrepreneurship and decision-making in practice.</p>
+                    <div class="impact-numbers">
+                        <div><strong>2</strong><span>Days of competition</span></div>
+                        <div><strong>18</strong><span>Trading rounds</span></div>
+                        <div><strong>20</strong><span>Companies simulated</span></div>
+                    </div>
+                    <details>
+                        <summary>Inside Venture Wars &amp; MockStreet</summary>
+                        <p>Our team co-designed MockStreet, a paper-trading simulation covering Indian and global companies, with fictional market-moving news and information auctions. We also developed judging criteria, live case-study rounds and impromptu debates. The experience taught me that execution matters as much as the original idea.</p>
+                        <p>On 7 September 2026, I also helped coordinate ECODE's résumé and personal website workshop, where students explored AI-assisted portfolio development with invited resource persons.</p>
+                    </details>
+                </article>
+                <div class="impact-stack">
+                    <article class="impact-card">
+                        <span class="journey-date">SCHOOL LEADERSHIP · WYNBERG ALLEN SCHOOL</span>
+                        <h3>Behtar Tomorrow NGO</h3>
+                        <strong class="impact-amount">₹1.5 lakh</strong>
+                        <p>Funds raised through the NGO initiative during my school leadership journey, where I served as Head.</p>
+                    </article>
+                    <article class="impact-card">
+                        <span class="journey-date">CAMPUS PUBLICATIONS</span>
+                        <h3>GNOSIS</h3>
+                        <p>Editor and contributor — edited 15 articles and authored 7, developing my writing and editorial skills.</p>
+                    </article>
+                </div>
+            </div>
+            <div class="campus-strip">
+                <article class="impact-card"><span class="journey-date">SEPTEMBER 2026 – PRESENT</span><h3>Student Ambassador</h3><p>Department of Economics, Christ University.</p></article>
+                <article class="impact-card"><span class="journey-date">2026 – PRESENT</span><h3>Incubation and Consultancy Foundation</h3><p>Member, Christ University; exploring entrepreneurship and practical business initiatives.</p></article>
+            </div>
+            <div class="education-block" id="achievements">
+                <p class="eyebrow">SELECTED ACHIEVEMENTS</p>
+                <h2 class="journey-heading">Learning by doing.</h2>
+                <p class="section-description">A few moments that reflect my curiosity about economics, business and problem-solving. Select a photograph to view it in full, or expand the story to learn more.</p>
+                <div class="award-grid">
+                    <article class="award-card">
+                        <a class="award-image contain" href="portfolio-media/time-travel-economist.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Time Travel Economist trophy and certificate"><img decoding="async" src="portfolio-media/time-travel-economist.jpg" alt="Time Travel Economist first-place trophy and certificate" loading="lazy"></a>
+                        <div class="award-copy"><span class="award-result">First place · July 2026</span><h3>Time Travel Economist</h3><p>SAAMYA 2026, Christ University — applied economic reasoning to the German hyperinflation crisis of 1923.</p><details><summary>Read the story</summary><p>I examined the crisis through Raghuram Rajan's economic perspective and explored how policy, communication and trust could help restore confidence in money.</p></details></div>
+                    </article>
+                    <article class="award-card">
+                        <a class="award-image" href="portfolio-media/ledgers-to-insights.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Ledgers to Insights award photograph"><img decoding="async" src="portfolio-media/ledgers-to-insights.jpg" alt="Ledgers to Insights team with medals at the award presentation" loading="lazy"></a>
+                        <div class="award-copy"><span class="award-result">First place · 2026 · Team achievement</span><h3>Ledgers to Insights</h3><p>Co-developed an Excel business intelligence dashboard to make business performance easier to understand.</p><details><summary>Read the story</summary><p>Our team focused on clarity, financial analysis and actionable insights rather than adding charts for their own sake. The workbook includes filters, business performance metrics and what-if models.</p></details></div>
+                    </article>
+                    <article class="award-card">
+                        <a class="award-image contain" href="portfolio-media/crash-crusaders.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Crash Crusaders team trophy photograph"><img decoding="async" src="portfolio-media/crash-crusaders.jpg" alt="Crash Crusaders team holding a trophy at Jain University" loading="lazy"></a>
+                        <div class="award-copy"><span class="award-result">First place · ECOTHON 2025 · Team achievement</span><h3>Crash Crusaders</h3><p>Our team generated ₹2,886 in revenue within three hours, with a total investment of ₹515 — approximately 5.6 times the invested amount.</p><details><summary>Read the story</summary><p>We sourced earrings and flowers, assembled affordable gifts and introduced a small customer-first marketing gesture to encourage sales. The challenge taught me about rapid execution and working with limited resources.</p></details></div>
+                    </article>
+                    <article class="award-card">
+                        <a class="award-image contain" href="portfolio-media/cravico.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Cravico product prototype"><img decoding="async" src="portfolio-media/cravico.jpg" alt="Cravico snack prototype with branded packaging" loading="lazy"></a>
+                        <div class="award-copy"><span class="award-result">Third place · 14 November 2025 · Team achievement</span><h3>Cravico — Innopitch</h3><p>Developed a healthier snacking venture concept with traditional grains, modern flavours and consumer-focused positioning.</p><details><summary>Read the story</summary><p>Our team developed costing and a pitch, then explored early customer interest through product sampling at InnoWave. The feedback was encouraging, although the venture was not yet commercially launched.</p></details></div>
+                    </article>
+                </div>
+                <div class="campus-strip">
+                    <article class="impact-card"><span class="journey-date">10–11 NOVEMBER 2025</span><h3>UTCHRISTA 6.0 — ARTHAVIDHYA</h3><p>Placed sixth among 13 teams in a multi-round investment and trading competition, including portfolio construction, simulated intraday trading and IPO analysis.</p></article>
+                    <article class="impact-card"><span class="journey-date">2023</span><h3>Wharton Investment Competition</h3><p>Team leader in the Wharton Global High School Investment Competition.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS -->
+        <section class="section" id="credentials" aria-labelledby="credentials-heading">
+            <p class="eyebrow">04 — CONTINUOUS LEARNING</p>
+            <h2 class="section-heading" id="credentials-heading">Learning never stops.</h2>
+            <p class="section-description">Courses and virtual learning experiences across strategy, project management, financial markets and data analysis.</p>
+            <article class="credential-feature">
+                <div>
+                    <p class="eyebrow">FEATURED DISTINCTION · IIT ROORKEE / NPTEL</p>
+                    <h3>Project Management for Managers</h3>
+                    <p>Elite certification, July–October 2026. Covered project selection, financial evaluation, risk, quality and procurement management.</p>
+                    <div class="credential-stats"><div><strong>84%</strong><small>Overall score</small></div><div><strong>Top 5%</strong><small>Topper distinction</small></div><div><strong>12 weeks</strong><small>Course duration</small></div></div>
+                    <p>1,817 registered candidates · 25/25 assignment score.</p>
+<a class="credential-link" href="credentials-media/nptel.jpg" data-credential-title="NPTEL — Project Management for Managers" target="_blank" rel="noopener noreferrer">View certificate ↗</a></div>
+<a class="credential-image" href="credentials-media/nptel.jpg" data-credential-title="NPTEL — Project Management for Managers" target="_blank" rel="noopener noreferrer"><img decoding="async" src="credentials-media/nptel.jpg" alt="NPTEL Elite certificate for Sakhi Agarwal" loading="lazy"></a></article>
+            <div class="credential-grid">
+<article class="credential-card"><a class="credential-image" href="credentials-media/mckinsey.jpg" data-credential-title="Forward" target="_blank" rel="noopener noreferrer"><img decoding="async" src="credentials-media/mckinsey.jpg" alt="Forward certificate" loading="lazy"></a><div class="credential-card-copy"><span class="credential-meta">DECEMBER 2026 · PROFESSIONAL DEVELOPMENT</span><h3>Forward</h3><p><strong>McKinsey.org</strong><br>Structured problem-solving, communication and adaptability.</p><a class="credential-link" href="credentials-media/mckinsey.jpg" data-credential-title="Forward" target="_blank" rel="noopener noreferrer">View certificate ↗</a></div></article>
+<article class="credential-card"><a class="credential-image" href="credentials-media/darden.jpg" data-credential-title="Foundations of Business Strategy" target="_blank" rel="noopener noreferrer"><img decoding="async" src="credentials-media/darden.jpg" alt="Foundations of Business Strategy certificate" loading="lazy"></a><div class="credential-card-copy"><span class="credential-meta">2025 · COURSE CERTIFICATE</span><h3>Foundations of Business Strategy</h3><p><strong>University of Virginia · Darden</strong><br>Foundations of strategic analysis and business decision-making.</p><a class="credential-link" href="credentials-media/darden.jpg" data-credential-title="Foundations of Business Strategy" target="_blank" rel="noopener noreferrer">View certificate ↗</a></div></article>
+<article class="credential-card"><a class="credential-image" href="credentials-media/bcg.jpg" data-credential-title="Strategy Consulting Job Simulation" target="_blank" rel="noopener noreferrer"><img decoding="async" src="credentials-media/bcg.jpg" alt="Strategy Consulting Job Simulation certificate" loading="lazy"></a><div class="credential-card-copy"><span class="credential-meta">AUGUST 2025 · VIRTUAL SIMULATION</span><h3>Strategy Consulting Job Simulation</h3><p><strong>BCG · Forage</strong><br>Practice in research, financial modelling and communicating findings.</p><a class="credential-link" href="credentials-media/bcg.jpg" data-credential-title="Strategy Consulting Job Simulation" target="_blank" rel="noopener noreferrer">View certificate ↗</a></div></article>
+<article class="credential-card"><a class="credential-image" href="credentials-media/excel.jpg" data-credential-title="Microsoft Excel — Excel from Beginner to Advanced" target="_blank" rel="noopener noreferrer"><img decoding="async" src="credentials-media/excel.jpg" alt="Microsoft Excel — Excel from Beginner to Advanced certificate" loading="lazy"></a><div class="credential-card-copy"><span class="credential-meta">FEBRUARY 2024 · COURSE CERTIFICATE</span><h3>Microsoft Excel — Excel from Beginner to Advanced</h3><p><strong>Udemy</strong><br>Spreadsheet skills, formulas, analysis and visualisation.</p><a class="credential-link" href="credentials-media/excel.jpg" data-credential-title="Microsoft Excel — Excel from Beginner to Advanced" target="_blank" rel="noopener noreferrer">View certificate ↗</a></div></article>
+<article class="credential-card"><a class="credential-image" href="credentials-media/jpmorgan.jpg" data-credential-title="Investment Banking Virtual Experience Program" target="_blank" rel="noopener noreferrer"><img decoding="async" src="credentials-media/jpmorgan.jpg" alt="Investment Banking Virtual Experience Program certificate" loading="lazy"></a><div class="credential-card-copy"><span class="credential-meta">JUNE 2023 · VIRTUAL SIMULATION</span><h3>Investment Banking Virtual Experience Program</h3><p><strong>J.P. Morgan · Forage</strong><br>Exposure to M&amp;A analysis, valuation and investment recommendations.</p><a class="credential-link" href="credentials-media/jpmorgan.jpg" data-credential-title="Investment Banking Virtual Experience Program" target="_blank" rel="noopener noreferrer">View certificate ↗</a></div></article>
+<article class="credential-card"><a class="credential-image" href="credentials-media/goela.jpg" data-credential-title="Irresistible Stock Market Architecture 2.0" target="_blank" rel="noopener noreferrer"><img decoding="async" src="credentials-media/goela.jpg" alt="Irresistible Stock Market Architecture 2.0 certificate" loading="lazy"></a><div class="credential-card-copy"><span class="credential-meta">JANUARY 2022 · COURSE CERTIFICATE</span><h3>Irresistible Stock Market Architecture 2.0</h3><p><strong>Goela School of Finance</strong><br>Foundational learning in financial markets.</p><a class="credential-link" href="credentials-media/goela.jpg" data-credential-title="Irresistible Stock Market Architecture 2.0" target="_blank" rel="noopener noreferrer">View certificate ↗</a></div></article>
+            </div>
+            <p class="credential-disclaimer">Certificate display copies are provided for reference; virtual job simulations are learning experiences, not employment. NPTEL image omits its personal roll-number and QR-code strip.</p>
+        </section>
+
+        <!-- SKILLS & INTERESTS -->
+        <section class="section" id="skills" aria-labelledby="skills-heading">
+            <p class="eyebrow">05 — SKILLS &amp; CAPABILITIES</p>
+            <h2 class="section-heading" id="skills-heading">Skills in action.</h2>
+            <p class="section-description">The tools and capabilities I am developing through projects, professional experiences and continuous learning. Explore the work behind each skill.</p>
+            <div class="skill-filters" role="group" aria-label="Filter capabilities" hidden><button type="button" class="skill-filter" data-skill-filter="all" aria-pressed="true">All</button><button type="button" class="skill-filter" data-skill-filter="analytics" aria-pressed="false">Analytics</button><button type="button" class="skill-filter" data-skill-filter="finance" aria-pressed="false">Finance</button><button type="button" class="skill-filter" data-skill-filter="strategy" aria-pressed="false">Strategy & leadership</button><button type="button" class="skill-filter" data-skill-filter="technology" aria-pressed="false">Technology</button><button type="button" class="skill-filter" data-skill-filter="communication" aria-pressed="false">Communication</button></div>
+            <p class="skill-count" aria-live="polite" hidden>Showing all 6 capabilities</p>
+            <div class="skill-grid"><article class="skill-card" data-skill-category="analytics"><span class="skill-number" aria-hidden="true">01</span><span class="skill-meta">Applied · Team project</span><h3>Data analysis &amp; Excel</h3><p>Building business dashboards that turn data into usable performance indicators and decision-making scenarios.</p><div class="skill-tags"><span>Excel</span><span>Pivot tables</span><span>Dashboard design</span><span>What-if analysis</span></div><div class="skill-evidence"><span class="skill-meta">Related work &amp; learning</span><br><a href="#work-ledgers">Ledgers to Insights →</a><a href="#credentials">Excel credential →</a></div></article><article class="skill-card" data-skill-category="finance"><span class="skill-number" aria-hidden="true">02</span><span class="skill-meta">Applied · Simulated markets</span><h3>Financial analysis &amp; portfolio management</h3><p>Exploring capital allocation, market behaviour and risk through simulated investing and financial competitions.</p><div class="skill-tags"><span>Financial analysis</span><span>Portfolio management</span><span>Risk assessment</span></div><div class="skill-evidence"><span class="skill-meta">Related work &amp; learning</span><br><a href="#work-mockstreet">MockStreet →</a><a href="#experience">Krishna Stock Management →</a></div></article><article class="skill-card" data-skill-category="strategy"><span class="skill-number" aria-hidden="true">03</span><span class="skill-meta">Applied · Internships and projects</span><h3>Business strategy &amp; market research</h3><p>Researching markets and export operations, and translating business problems into structured proposals.</p><div class="skill-tags"><span>Market research</span><span>Trade analysis</span><span>Business development</span></div><div class="skill-evidence"><span class="skill-meta">Related work &amp; learning</span><br><a href="#experience">Professional experience →</a><a href="#work-cravico">Cravico →</a></div></article><article class="skill-card" data-skill-category="technology"><span class="skill-number" aria-hidden="true">04</span><span class="skill-meta">Project experience</span><h3>Digital business &amp; AI tools</h3><p>Exploring digital workflows through collaborative marketplace and student-tool prototypes; using AI tools as part of personal learning.</p><div class="skill-tags"><span>Digital business systems</span><span>Claude</span><span>MCP</span><span>TradingView</span></div><div class="skill-evidence"><span class="skill-meta">Related work &amp; learning</span><br><a href="#work-auresta">Auresta →</a><a href="#work-campuskit">CampusKit →</a></div></article><article class="skill-card" data-skill-category="strategy"><span class="skill-number" aria-hidden="true">05</span><span class="skill-meta">Applied · Campus leadership</span><h3>Project management &amp; leadership</h3><p>Coordinating team initiatives, competition formats and time-sensitive execution, supported by formal project management learning.</p><div class="skill-tags"><span>Project planning</span><span>Team coordination</span><span>Problem-solving</span></div><div class="skill-evidence"><span class="skill-meta">Related work &amp; learning</span><br><a href="#impact">Venture Wars &amp; ECODE →</a><a href="#credentials">NPTEL credential →</a></div></article><article class="skill-card" data-skill-category="communication"><span class="skill-number" aria-hidden="true">06</span><span class="skill-meta">Applied · Editorial experience</span><h3>Communication &amp; writing</h3><p>Presenting business ideas and analytical findings, and developing editorial skills through GNOSIS articles.</p><div class="skill-tags"><span>Writing</span><span>Editing</span><span>Presentations</span></div><div class="skill-evidence"><span class="skill-meta">Related work &amp; learning</span><br><a href="#impact">GNOSIS &amp; leadership →</a><a href="#work-crash">Crash Crusaders →</a></div></article></div>
+            <aside class="skill-learning"><span class="skill-meta">Currently developing</span><h3>Power BI</h3><p>Foundational proficiency. Developing familiarity with business intelligence and data visualisation beyond Excel.</p></aside>
+            <div id="interests"><p class="eyebrow">CURRENTLY EXPLORING</p><h3>Things I'm curious about.</h3><div class="interest-grid">
+<span>Business &amp; Strategy</span>
+<span>Financial Markets</span>
+<span>Economics &amp; Research</span>
+<span>Data &amp; Technology</span>
+<span>Entrepreneurship</span>
+</div></div>
+        </section>
+
+        
+        <!-- INSIGHTS & REFLECTIONS -->
+        <section class="section" id="insights" aria-labelledby="insights-heading">
+            <p class="eyebrow">06 — INSIGHTS &amp; REFLECTIONS</p>
+            <h2 class="section-heading" id="insights-heading">Notes from the journey.</h2>
+            <p class="section-description">Personal reflections on building, analysing and leading — lessons from experiences that changed the way I think.</p>
+            <article class="reflection-feature">
+                <div>
+                    <span class="reflection-meta">01 / Entrepreneurship · Featured reflection</span>
+                    <h3>Building the product is only half the job.</h3>
+                    <p>At Flip the Fund, our team built a student-focused software prototype overnight. We missed a mandatory slide explaining how we would use the ₹500 challenge budget and did not advance.</p>
+                    <details><summary>Read the reflection</summary>
+                        <p>We had focused on features like attendance calculation, CGPA tracking and productivity insights. We assumed that a strong product would speak for itself. The pitch showed us that a solution must be communicated in the terms that matter to its audience.</p>
+                        <p>My takeaway: execution includes explaining the problem, the economics and the proposed use of resources. Next time, I would check the judging requirements as carefully as I check the product.</p>
+                        <a href="#work-campuskit">Explore the CampusKit case study →</a>
+                    </details>
+                </div>
+                <div class="reflection-quote">“Execution also means communication.”</div>
+            </article>
+            <div class="reflection-grid">
+                <article class="reflection-card">
+                    <span class="reflection-meta">02 / Analytics</span>
+                    <h3>Data becomes powerful when it creates clarity.</h3>
+                    <p>Ledgers to Insights challenged our team to design a dashboard that a small business owner could actually use.</p>
+                    <details><summary>Read the reflection</summary>
+                        <p>A screen full of metrics is not automatically helpful. We asked which figures would tell an owner what needed attention and refined the presentation around that question.</p>
+                        <p>The experience reinforced that the purpose of analysis is to support decisions, not simply to produce charts.</p>
+                        <a href="#work-ledgers">Explore Ledgers to Insights →</a>
+                    </details>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-meta">03 / Economics</span>
+                    <h3>What happens when trust in money disappears?</h3>
+                    <p>Time Travel Economist asked me to interpret Germany’s 1923 hyperinflation crisis through the perspective of Raghuram Rajan.</p>
+                    <details><summary>Read the reflection</summary>
+                        <p>The challenge made me think about the relationship between policy, confidence and public communication. A later round asked me to use a fictional television character as an ambassador for my proposed solution.</p>
+                        <p>It reminded me that economic policy is not only about numbers: how people understand and respond to a policy also matters.</p>
+                        <a href="#impact">Explore the competition achievements →</a>
+                    </details>
+                </article>
+                <article class="reflection-card">
+                    <span class="reflection-meta">04 / Product &amp; leadership</span>
+                    <h3>Feedback is more useful than applause.</h3>
+                    <p>With Cravico, our team chose a snack concept instead of a technology startup and shared samples with potential customers.</p>
+                    <details><summary>Read the reflection</summary>
+                        <p>Some people asked for more samples and expressed interest in future purchases. We did not secure the funding we hoped for, but their reactions gave us a useful early signal.</p>
+                        <p>That interest was not proof of commercial demand. It was a reason to test the idea further, including whether customers would actually pay for it.</p>
+                        <a href="#work-cravico">Explore the Cravico case study →</a>
+                    </details>
+                </article>
+            </div>
+            <p class="reflection-note">Adapted from my LinkedIn experience posts. These are personal reflections, not academic publications or independently validated research. <a href="https://www.linkedin.com/in/sakhi-agarwal-202068216/" target="_blank" rel="noopener noreferrer">Find more on LinkedIn ↗</a></p>
+        </section>
+
+        <!-- THE DATA LAB -->
+        <section class="data-lab" id="data-lab">
+            <div class="lab-header">
+                <p class="eyebrow">07 — THE DATA LAB</p>
+                <h2 class="section-heading">The world through data.</h2>
+                <p class="lab-description">An interactive space to explore economies, financial markets and the connections that shape our world.</p>
+                <p class="lab-note"><a href="#market-lab" style="color:#C5AB73;text-decoration:underline;text-underline-offset:4px;">Explore the portfolio simulation ↓</a></p>
+            </div>
+            <div class="lab-grid">
+                <div class="globe-panel">
+                    <div class="globe-caption">GLOBAL ECONOMICS / 001</div>
+                    <canvas id="economic-globe" width="640" height="640" tabindex="0" aria-label="Interactive globe. Drag or use the left and right arrow keys to rotate.">Interactive global economics explorer.</canvas>
+                    <div class="globe-controls">
+                        <span>Drag to explore</span>
+                        <button id="globe-toggle" type="button">Pause rotation</button>
+                    </div>
+                </div>
+                <div class="economy-panel">
+                    <p class="eyebrow">ECONOMY EXPLORER</p>
+                    <h3 id="country-name">India</h3>
+                    <p id="country-location">Featured location: New Delhi</p>
+                    <div class="country-buttons">
+                        <button type="button" data-country="india" aria-pressed="true">India</button>
+                        <button type="button" data-country="usa" aria-pressed="false">United States</button>
+                        <button type="button" data-country="china" aria-pressed="false">China</button>
+                        <button type="button" data-country="uk" aria-pressed="false">United Kingdom</button>
+                        <button type="button" data-country="singapore" aria-pressed="false">Singapore</button>
+                    </div>
+                    <div class="economic-metrics" aria-live="polite">
+                        <div class="metric-card">
+                            <span>GDP</span><strong id="gdp-value">—</strong><small id="gdp-year">Current US$</small>
+                        </div>
+                        <div class="metric-card">
+                            <span>GDP Growth</span><strong id="growth-value">—</strong><small id="growth-year">Annual %</small>
+                        </div>
+                        <div class="metric-card">
+                            <span>Inflation</span><strong id="inflation-value">—</strong><small id="inflation-year">Consumer prices</small>
+                        </div>
+                    </div>
+                    <p class="lab-note" id="data-status" role="status">Loading economic indicators...</p>
+                    <p class="lab-note">Economic data: <a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer" style="color: #C5AB73;">World Bank — World Development Indicators ↗</a></p>
+                    <p class="lab-note">Geographical data: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer" style="color: #C5AB73;">Natural Earth ↗</a></p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FINANCIAL MARKETS LAB -->
+        <section id="market-lab" aria-labelledby="ml-heading">
+            <p class="ml-kicker">DATA LAB / 002 · EDUCATIONAL SIMULATION</p>
+            <h2 id="ml-heading">Markets in motion.</h2>
+            <p>Explore how asset allocation affects a hypothetical portfolio across different market environments. Compare a mix of equities and bonds with an all-equity benchmark over 12 simulated months.</p>
+            <div class="ml-layout">
+                <div class="ml-panel">
+                    <div class="ml-control"><label for="ml-capital">Starting capital (₹)</label><input id="ml-capital" type="number" min="1000" max="10000000" step="1000" value="100000"></div>
+                    <div class="ml-control"><label for="ml-equity">Equities: <output id="ml-equity-label" for="ml-equity">60%</output></label><input id="ml-equity" type="range" min="0" max="100" step="5" value="60"><p>Bonds: <output id="ml-bond-label" for="ml-equity">40%</output></p></div>
+                    <fieldset><legend>Market scenario</legend><div class="ml-options"><button type="button" data-ml-scenario="growth" aria-pressed="true">Growth</button><button type="button" data-ml-scenario="volatile" aria-pressed="false">Volatile</button><button type="button" data-ml-scenario="downturn" aria-pressed="false">Downturn</button></div></fieldset>
+                    <button type="button" id="ml-reset">Reset simulation</button>
+                    <p class="ml-note">Illustrative assumptions only. No real securities, live prices, forecasts or investment recommendations.</p>
+                </div>
+                <div class="ml-panel">
+                    <div class="ml-metrics" aria-live="polite"><div><span>Ending value</span><strong id="ml-end">—</strong></div><div><span>Total return</span><strong id="ml-return">—</strong></div><div><span>Maximum drawdown</span><strong id="ml-dd">—</strong></div></div>
+                    <svg id="ml-chart" viewBox="0 0 600 290" role="img" aria-labelledby="ml-chart-title"><title id="ml-chart-title">Simulated portfolio and equity benchmark value over twelve months</title></svg>
+                    <div class="ml-legend"><span><i></i>Mixed portfolio</span><span><i class="ml-bench"></i>100% equity benchmark</span></div>
+                    <p id="ml-result" class="ml-note" aria-live="polite"></p>
+                    <details><summary>View monthly values and assumptions</summary><div class="ml-data" tabindex="0" role="region" aria-label="Scrollable monthly simulation values"><table><thead><tr><th>Month</th><th>Equity return</th><th>Bond return</th><th>Portfolio</th><th>Benchmark</th></tr></thead><tbody id="ml-table"></tbody></table></div><p class="ml-note">Monthly rebalancing to the selected weights is assumed. Returns compound monthly. Drawdown is the largest percentage fall from a previous portfolio peak, measured at month-end. Excludes taxes, fees, inflation and transaction costs. All returns are fictional inputs chosen to illustrate market behaviour, not historical observations.</p></details>
+                </div>
+            </div>
+            <noscript><p>Enable JavaScript to use this simulation.</p></noscript>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section contact-section" id="contact">
+            <p class="eyebrow">08 — GET IN TOUCH</p>
+            <h2 class="section-heading">Let's connect.</h2>
+            <p class="section-description">Always open to interesting conversations, collaborations and opportunities to learn.</p>
+            <a class="email-link" href="mailto:sakhiagarwal2015@gmail.com">sakhiagarwal2015@gmail.com ↗</a>
+            <div class="recruiter-links" aria-label="Professional links">
+                <a href="Sakhi_Agarwal_Resume.pdf" class="button primary" download>Download résumé ↓</a>
+                <a href="Sakhi_Agarwal_Resume.pdf" target="_blank" rel="noopener noreferrer" class="button secondary">View résumé ↗</a>
+                <a href="https://www.linkedin.com/in/sakhi-agarwal-202068216/" target="_blank" rel="noopener noreferrer" class="button secondary">LinkedIn ↗</a>
+            </div>
+        </section>
     </main>
 
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer>
         <p>© 2026 Sakhi Agarwal. Built with curiosity.</p>
-        <a href="https://github.com/agarwalsakhi43-stack"
-           target="_blank"
-           rel="noopener noreferrer">
-            GitHub ↗
-        </a>
+        <a href="https://github.com/agarwalsakhi43-stack" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </footer>
 
+    <!-- JAVASCRIPT: DATA FILES LOAD BEFORE THEIR CONSUMERS -->
     <script src="script.js"></script>
+    <script src="world-land.js"></script>
+    <script src="globe.js"></script>
+    <script src="economy-data.js"></script>
+    <script src="economy.js"></script>
+    <dialog id="credential-viewer" aria-labelledby="credential-viewer-title">
+        <div class="viewer-bar"><h2 id="credential-viewer-title">Certificate</h2><form method="dialog"><button type="submit" autofocus>Close ✕</button></form></div>
+        <img id="credential-viewer-image" alt="">
+    </dialog>
+    <script>
+    (() => {
+        const viewer = document.getElementById('credential-viewer');
+        if (!viewer || typeof viewer.showModal !== 'function') return;
+        const image = document.getElementById('credential-viewer-image');
+        const title = document.getElementById('credential-viewer-title');
+        let opener;
+        document.querySelectorAll('#credentials a[data-credential-title]').forEach(link => {
+            link.addEventListener('click', e => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault(); opener = link;
+                title.textContent = link.dataset.credentialTitle;
+                image.src = link.href; image.alt = title.textContent + ' certificate';
+                viewer.showModal();
+            });
+        });
+        viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+        viewer.addEventListener('close', () => { image.removeAttribute('src'); if (opener) opener.focus(); });
+    })();
+    </script>
 
+    <script>
+    (() => {
+        const root = document.getElementById('skills');
+        if (!root) return;
+        const controls = root.querySelector('.skill-filters');
+        const buttons = [...controls.querySelectorAll('[data-skill-filter]')];
+        const cards = [...root.querySelectorAll('[data-skill-category]')];
+        const count = root.querySelector('.skill-count');
+        controls.hidden = false;
+        count.hidden = false;
+        buttons.forEach(button => button.addEventListener('click', () => {
+            const filter = button.dataset.skillFilter;
+            buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+            let visible = 0;
+            cards.forEach(card => {
+                card.hidden = filter !== 'all' && card.dataset.skillCategory !== filter;
+                if (!card.hidden) visible++;
+            });
+            count.textContent = `Showing ${visible} of ${cards.length} capabilities`;
+        }));
+    })();
+    </script>
+
+<script>
+(() => {
+  const root=document.getElementById('market-lab'); if(!root)return;
+  const byId=id=>document.getElementById(id);
+  const capital=byId('ml-capital'), equity=byId('ml-equity');
+  const scenarios={
+    growth:{e:[2,1.4,-1,3,1.6,-.8,2.5,1,1.8,-.5,2.1,1.4],b:[.4,.3,.4,.2,.3,.5,.2,.3,.4,.5,.2,.3]},
+    volatile:{e:[4,-5,3,-4,6,-3,4,-5,2,5,-3,3],b:[.2,.5,-.4,.6,-.2,.3,.4,.5,-.3,.2,.4,.3]},
+    downturn:{e:[-2,-4,1,-6,-3,2,-4,1,-2,3,-1,2],b:[.4,.6,.2,.8,.5,-.2,.6,.3,.4,-.2,.3,.2]}
+  };
+  let scenario='growth';
+  const money=v=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(v);
+  const pct=v=>(v>0?'+':'')+v.toFixed(2)+'%';
+  const ns='http://www.w3.org/2000/svg';
+  function compute(initial,w,s){let a=[initial],b=[initial],peak=initial,dd=0;for(let i=0;i<12;i++){a.push(a[i]*(1+(w*s.e[i]+(1-w)*s.b[i])/100));b.push(b[i]*(1+s.e[i]/100));peak=Math.max(peak,a[i+1]);dd=Math.max(dd,(peak-a[i+1])/peak*100);}return {a,b,dd};}
+  function render(){
+    const raw=Number(capital.value);if(!capital.value||!Number.isFinite(raw)||raw<1000||raw>10000000){byId('ml-result').textContent='Enter starting capital between ₹1,000 and ₹1,00,00,000.';return;}
+    const w=Number(equity.value)/100,s=scenarios[scenario],{a,b,dd}=compute(raw,w,s);
+    byId('ml-equity-label').textContent=equity.value+'%';byId('ml-bond-label').textContent=(100-Number(equity.value))+'%';
+    byId('ml-end').textContent=money(a[12]);byId('ml-return').textContent=pct((a[12]/raw-1)*100);byId('ml-dd').textContent=dd.toFixed(2)+'%';
+    const svg=byId('ml-chart');while(svg.children.length>1)svg.lastElementChild.remove();
+    function el(tag,attrs,txt){const q=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>q.setAttribute(k,v));if(txt!==undefined)q.textContent=txt;svg.append(q);return q;}
+    const values=[...a,...b].map(v=>v/raw*100),low=Math.floor((Math.min(...values)-2)/5)*5,high=Math.ceil((Math.max(...values)+2)/5)*5;
+    const x=i=>52+i*43.5,y=v=>244-(v-low)/(high-low)*218;
+    el('text',{x:52,y:13,fill:'#c7d0db','font-size':12},'Indexed value (start = 100)');
+    for(let i=0;i<=4;i++){let v=low+(high-low)*i/4;el('line',{x1:52,y1:y(v),x2:574,y2:y(v),stroke:'#34475b'});el('text',{x:44,y:y(v)+4,fill:'#c7d0db','font-size':12,'text-anchor':'end'},v.toFixed(1));}
+    [0,3,6,9,12].forEach(i=>el('text',{x:x(i),y:267,fill:'#c7d0db','font-size':12,'text-anchor':'middle'},'M'+i));
+    [[b,'#91b6c7','6 4'],[a,'#d2b780','none']].forEach(([arr,color,dash])=>el('polyline',{points:arr.map((v,i)=>x(i)+','+y(v/raw*100)).join(' '),fill:'none',stroke:color,'stroke-width':3,'stroke-linejoin':'round','stroke-dasharray':dash}));
+    const diff=(a[12]-b[12])/raw*100;byId('ml-result').textContent='In this fictional scenario, the portfolio finished '+(Math.abs(diff)<.005?'in line with the benchmark.':Math.abs(diff).toFixed(2)+' percentage points '+(diff>0?'above':'below')+' the equity benchmark.');
+    byId('ml-table').innerHTML=a.map((v,i)=>`<tr><td>${i}</td><td>${i?pct(s.e[i-1]):'—'}</td><td>${i?pct(s.b[i-1]):'—'}</td><td>${money(v)}</td><td>${money(b[i])}</td></tr>`).join('');
+  }
+  const buttons=[...root.querySelectorAll('[data-ml-scenario]')];
+  function setScenario(v){scenario=v;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mlScenario===v)));render();}
+  buttons.forEach(b=>b.addEventListener('click',()=>setScenario(b.dataset.mlScenario)));
+  [capital,equity].forEach(i=>i.addEventListener('input',render));
+  byId('ml-reset').addEventListener('click',()=>{capital.value=100000;equity.value=60;setScenario('growth');});render();
+})();
+</script>
+
+
+    <script id="stage11-navigation">
+      (()=>{
+        const header=document.getElementById('portfolio-nav');
+        const mobile=header.querySelector('.s11-menu-toggle');
+        const profile=header.querySelector('.s11-profile');
+        const trigger=profile.querySelector('.s11-profile-toggle');
+        const nav=header.querySelector('#portfolio-links');
+        const theme=header.querySelector('#theme-toggle');
+        const mq=matchMedia('(max-width:850px)');
+        function setProfile(open){profile.classList.toggle('is-open',open);trigger.setAttribute('aria-expanded',String(open));}
+        function setMenu(open){header.classList.toggle('s11-menu-open',open);mobile.setAttribute('aria-expanded',String(open));if(!open)setProfile(false);}
+        function syncSurface(){let c=getComputedStyle(header).backgroundColor;if(c==='rgba(0, 0, 0, 0)'||c==='transparent')c=getComputedStyle(document.body).backgroundColor;if(c==='rgba(0, 0, 0, 0)'||c==='transparent')c=theme.textContent.includes('Light')?'#101e2f':'#f5f2ea';header.style.setProperty('--s11-nav-surface',c);}
+        header.classList.add('s11-ready');syncSurface();
+        mobile.addEventListener('click',()=>setMenu(!header.classList.contains('s11-menu-open')));
+        trigger.addEventListener('click',()=>setProfile(!profile.classList.contains('is-open')));
+        nav.addEventListener('click',e=>{if(e.target.closest('a')){if(mq.matches)setMenu(false);else setProfile(false);}});
+        document.addEventListener('click',e=>{if(!header.contains(e.target))setMenu(false);else if(!profile.contains(e.target))setProfile(false);});
+        document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(profile.classList.contains('is-open')){setProfile(false);trigger.focus();}else if(header.classList.contains('s11-menu-open')){setMenu(false);mobile.focus();}});
+        mq.addEventListener('change',()=>setMenu(false));
+        theme.addEventListener('click',()=>requestAnimationFrame(syncSurface));
+        new MutationObserver(syncSurface).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']});
+        new MutationObserver(syncSurface).observe(document.body,{attributes:true,attributeFilter:['class','data-theme']});
+        function updateActive(){const hash=location.hash;nav.querySelectorAll('a[href^="#"]').forEach(a=>{if(hash&&a.getAttribute('href')===hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+        addEventListener('hashchange',updateActive);updateActive();
+      })();
+    </script>
+
+    <a id="s12-top" href="#home" hidden aria-label="Back to top">↑ <span>Back to top</span></a>
+    <script id="stage12-motion-script">
+    (()=>{
+      const header=document.getElementById('portfolio-nav');
+      const links=[...header.querySelectorAll('nav a[href^="#"]')];
+      const profile=header.querySelector('.s11-profile-toggle');
+      const progress=document.querySelector('#s12-progress span');
+      const top=document.getElementById('s12-top');
+      const home=document.getElementById('home');
+      const sections=[...document.querySelectorAll('main > section[id]')];
+      const motion=matchMedia('(prefers-reduced-motion: reduce)');
+      let scheduled=false;
+      function update(){
+        scheduled=false;
+        const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+        const position=Math.max(0,scrollY);
+        progress.style.transform='scaleX('+Math.min(1,max?position/max:0)+')';
+        header.classList.toggle('s12-scrolled',position>24);
+        const hide=position<Math.max(500,innerHeight*.8);
+        if(hide && document.activeElement===top){home.focus({preventScroll:true});}
+        top.hidden=hide;
+        const line=header.getBoundingClientRect().bottom+Math.min(120,innerHeight*.2);
+        let active='home';
+        for(const section of sections){if(section.getBoundingClientRect().top<=line)active=section.id;}
+        if(max>0&&position>=max-5)active='contact';
+        if(active==='market-lab')active='data-lab';
+        links.forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+        profile.classList.toggle('s12-current',['about','impact','credentials','skills'].includes(active));
+      }
+      function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
+      addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});addEventListener('hashchange',queue);addEventListener('load',queue);
+      if('ResizeObserver' in window)new ResizeObserver(queue).observe(document.querySelector('main'));
+      top.addEventListener('click',e=>{e.preventDefault();home.focus({preventScroll:true});window.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'});});
+      if('IntersectionObserver' in window && !motion.matches){
+        const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('s12-enter');observer.unobserve(entry.target);}}},{threshold:.12});
+        const targets=document.querySelectorAll('#home .hero-content,#home .portrait-frame,main > section > .section-heading,#about .about-story,#data-lab .lab-header,#market-lab > h2');
+        targets.forEach(el=>{observer.observe(el);el.addEventListener('animationend',()=>el.classList.remove('s12-enter'),{once:true});});
+        motion.addEventListener('change',()=>{if(motion.matches){observer.disconnect();document.querySelectorAll('.s12-enter').forEach(el=>el.classList.remove('s12-enter'));}});
+      }
+      update();
+    })();
+    </script>
+
+    <script id="stage14-accessibility-script">
+      (()=>{
+        const skip=document.querySelector('.s14-skip');
+        const main=document.getElementById('portfolio-main');
+        skip.addEventListener('click',()=>{main.focus({preventScroll:true});});
+        const theme=document.getElementById('theme-toggle');
+        if(theme){
+          const sync=()=>{const next=theme.textContent.trim().toLowerCase();const label=next.includes('light')?'Switch to light mode':next.includes('dark')?'Switch to dark mode':null;if(label)theme.setAttribute('aria-label',label);};
+          new MutationObserver(sync).observe(theme,{childList:true,subtree:true,characterData:true});sync();
+        }
+      })();
+    </script>
 </body>
 </html>

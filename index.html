@@ -380,6 +380,53 @@
       @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important;}.s14-skip{transition:none!important;}}
     </style>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://agarwalsakhi43-stack.github.io/", "name": "Sakhi Agarwal | Economics, Data & Business", "mainEntity": {"@type": "Person", "name": "Sakhi Agarwal", "url": "https://agarwalsakhi43-stack.github.io/", "image": "https://agarwalsakhi43-stack.github.io/images/sakhi-agarwal.jpg", "description": "Economics with Data Science undergraduate at Christ University, Bengaluru.", "sameAs": ["https://www.linkedin.com/in/sakhi-agarwal-202068216/", "https://github.com/agarwalsakhi43-stack"]}}</script>
+<style id="stage16-motion">
+@keyframes s16-reveal{from{opacity:.35;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes s16-dialog{from{opacity:0;scale:.96;translate:0 12px}to{opacity:1;scale:1;translate:0 0}}
+@keyframes s16-particle{0%,100%{opacity:0;translate:0 8px}25%,75%{opacity:.65}50%{translate:12px -24px}}
+@media(prefers-reduced-motion:no-preference){
+.s16-reveal{animation:s16-reveal .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--s16-delay,0ms)}
+#credential-viewer[open]{animation:s16-dialog .32s ease-out both}
+#credential-viewer[open]::backdrop{animation:s16-backdrop .3s ease-out}
+@keyframes s16-backdrop{from{opacity:0}to{opacity:1}}
+html.s16-theme-motion body,html.s16-theme-motion header,html.s16-theme-motion nav,html.s16-theme-motion main,html.s16-theme-motion section,html.s16-theme-motion article,html.s16-theme-motion footer,html.s16-theme-motion .stat-box{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+#about .experience-timeline{position:relative}
+#about .experience-timeline.s16-timeline::after{content:'';position:absolute;top:0;bottom:0;left:0;width:2px;background:#bd8c32;pointer-events:none;transform-origin:top;transform:scaleY(var(--s16-line,0));transition:transform .18s ease-out}
+#home .s16-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+#home .s16-particles i{position:absolute;width:4px;height:4px;border-radius:50%;background:#c6a45c;box-shadow:0 0 7px #c6a45c;animation:s16-particle 7s ease-in-out infinite;animation-delay:var(--s16-delay)}
+#home .s16-particles:not(.s16-visible) i{animation-play-state:paused}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+#home .hero-visual{perspective:1000px}
+#home .portrait-frame{rotate:var(--s16-axis,1 0 0) var(--s16-angle,0deg);transition:rotate .22s ease-out}
+#home .orbit-system{translate:var(--s16-ox,0px) var(--s16-oy,0px);transition:translate .28s ease-out}
+#projects .work-card.s16-tilt{transform:perspective(1100px) rotateX(var(--s16-rx,0deg)) rotateY(var(--s16-ry,0deg)) translateY(-3px);transition:transform .18s ease-out,box-shadow .25s,border-color .25s;box-shadow:0 13px 30px rgba(20,36,56,.13);border-color:#b69b60}
+#home .hero-buttons .button.s16-magnet{translate:var(--s16-mx,0px) var(--s16-my,0px);transition:translate .18s ease-out}
+}
+@media(prefers-reduced-motion:reduce){.s16-reveal,#credential-viewer[open]{animation:none!important}.s16-particles,#about .experience-timeline.s16-timeline::after{display:none!important}}
+</style>
+<style id="stage17-ambient-style">
+/* Independent ambient motion, without changing existing layout or pointer effects. */
+#home .hero-visual {position:relative;isolation:isolate;}
+#home .s17-orbits {position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:hidden;}
+#home .s17-orbits .s17-track {fill:none;stroke:#b98b39;stroke-width:1.15;opacity:.55;stroke-dasharray:22 16 4 16;}
+#home .s17-orbits .s17-dot {fill:#c9993c;stroke:#f5ddb0;stroke-width:.8;filter:drop-shadow(0 0 3px #c9993c);}
+#home .s17-orbits .s17-ring {transform-origin:180px 180px;}
+#home .s17-control {position:absolute;top:4px;right:4px;z-index:5;display:inline-flex;align-items:center;gap:6px;border:1px solid #b98b39;border-radius:20px;background:#f5f2ea;color:#55401c;padding:7px 10px;font:600 11px/1.2 system-ui,sans-serif;cursor:pointer;min-height:32px;}
+#home .s17-control[hidden] {display:none;}
+@keyframes s17-orbit {from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes s17-float {0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes s17-drift {0%,100%{opacity:.45;translate:0 8px}40%{opacity:.95;translate:10px -14px}75%{opacity:.72;translate:-8px -28px}}
+@media(prefers-reduced-motion:no-preference){
+ #home .s17-orbits .s17-ring-one {animation:s17-orbit 16s linear infinite;}
+ #home .s17-orbits .s17-ring-two {animation:s17-orbit 23s linear infinite reverse;}
+ #home .portrait-frame {animation:s17-float 5s ease-in-out infinite;}
+ #home .s16-particles i {width:5px;height:5px;background:#c9993c;box-shadow:0 0 9px #c9993c;animation-name:s17-drift;}
+ #home .hero-visual:not(.s17-playing) :is(.s17-ring,.portrait-frame,.s16-particles i,.orbit,.status-dot) {animation-play-state:paused!important;}
+}
+@media(max-width:850px){#home .s17-control{top:0;right:0;}#home .s17-orbits{opacity:.82;}}
+@media(prefers-reduced-motion:reduce){#home .s17-orbits,#home .s17-control{display:none!important;}#home .portrait-frame{animation:none!important;}}
+</style>
 </head>
 <body>
     <a class="s14-skip" href="#portfolio-main">Skip to main content</a>
@@ -422,6 +469,17 @@
                 <p class="hero-location">BENGALURU, INDIA · CLASS OF 2028</p>
             </div>
             <div class="hero-visual">
+                <svg class="s17-orbits" viewBox="0 0 360 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                    <g class="s17-ring s17-ring-one">
+                        <ellipse class="s17-track" cx="180" cy="180" rx="171" ry="145" transform="rotate(-28 180 180)"/>
+                        <g transform="rotate(-28 180 180)"><circle class="s17-dot" cx="351" cy="180" r="4"/><circle class="s17-dot" cx="9" cy="180" r="2.7"/></g>
+                    </g>
+                    <g class="s17-ring s17-ring-two">
+                        <ellipse class="s17-track" cx="180" cy="180" rx="153" ry="171" transform="rotate(22 180 180)" style="opacity:.35"/>
+                        <g transform="rotate(22 180 180)"><circle class="s17-dot" cx="180" cy="9" r="3.5"/><circle class="s17-dot" cx="180" cy="351" r="2.5"/></g>
+                    </g>
+                </svg>
+                <button type="button" class="s17-control" aria-pressed="false" hidden>Pause motion</button>
                 <div class="orbit-system" aria-hidden="true">
                     <div class="orbit orbit-one"></div>
                     <div class="orbit orbit-two"></div>
@@ -904,14 +962,14 @@
     const w=Number(equity.value)/100,s=scenarios[scenario],{a,b,dd}=compute(raw,w,s);
     byId('ml-equity-label').textContent=equity.value+'%';byId('ml-bond-label').textContent=(100-Number(equity.value))+'%';
     byId('ml-end').textContent=money(a[12]);byId('ml-return').textContent=pct((a[12]/raw-1)*100);byId('ml-dd').textContent=dd.toFixed(2)+'%';
-    const svg=byId('ml-chart');while(svg.children.length>1)svg.lastElementChild.remove();
+    const svg=byId('ml-chart');const oldLines=[...svg.querySelectorAll('polyline')].map(p=>p.getAttribute('points'));while(svg.children.length>1)svg.lastElementChild.remove();
     function el(tag,attrs,txt){const q=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>q.setAttribute(k,v));if(txt!==undefined)q.textContent=txt;svg.append(q);return q;}
     const values=[...a,...b].map(v=>v/raw*100),low=Math.floor((Math.min(...values)-2)/5)*5,high=Math.ceil((Math.max(...values)+2)/5)*5;
     const x=i=>52+i*43.5,y=v=>244-(v-low)/(high-low)*218;
     el('text',{x:52,y:13,fill:'#c7d0db','font-size':12},'Indexed value (start = 100)');
     for(let i=0;i<=4;i++){let v=low+(high-low)*i/4;el('line',{x1:52,y1:y(v),x2:574,y2:y(v),stroke:'#34475b'});el('text',{x:44,y:y(v)+4,fill:'#c7d0db','font-size':12,'text-anchor':'end'},v.toFixed(1));}
     [0,3,6,9,12].forEach(i=>el('text',{x:x(i),y:267,fill:'#c7d0db','font-size':12,'text-anchor':'middle'},'M'+i));
-    [[b,'#91b6c7','6 4'],[a,'#d2b780','none']].forEach(([arr,color,dash])=>el('polyline',{points:arr.map((v,i)=>x(i)+','+y(v/raw*100)).join(' '),fill:'none',stroke:color,'stroke-width':3,'stroke-linejoin':'round','stroke-dasharray':dash}));
+    [[b,'#91b6c7','6 4'],[a,'#d2b780','none']].forEach(([arr,color,dash],index)=>{const target=arr.map((v,i)=>[x(i),y(v/raw*100)]), final=target.map(p=>p.join(',')).join(' ');const p=el('polyline',{points:final,fill:'none',stroke:color,'stroke-width':3,'stroke-linejoin':'round','stroke-dasharray':dash});if(matchMedia('(prefers-reduced-motion: reduce)').matches||!oldLines[index])return;const prior=oldLines[index].split(' ').map(v=>v.split(',').map(Number));if(prior.length!==target.length)return;const start=performance.now();function frame(now){if(!p.isConnected)return;const t=Math.min(1,(now-start)/320),ease=1-Math.pow(1-t,3);p.setAttribute('points',target.map((v,i)=>v.map((n,j)=>prior[i][j]+(n-prior[i][j])*ease).join(',')).join(' '));if(t<1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(frame);else p.setAttribute('points',final);}requestAnimationFrame(frame);});
     const diff=(a[12]-b[12])/raw*100;byId('ml-result').textContent='In this fictional scenario, the portfolio finished '+(Math.abs(diff)<.005?'in line with the benchmark.':Math.abs(diff).toFixed(2)+' percentage points '+(diff>0?'above':'below')+' the equity benchmark.');
     byId('ml-table').innerHTML=a.map((v,i)=>`<tr><td>${i}</td><td>${i?pct(s.e[i-1]):'—'}</td><td>${i?pct(s.b[i-1]):'—'}</td><td>${money(v)}</td><td>${money(b[i])}</td></tr>`).join('');
   }
@@ -986,7 +1044,7 @@
       top.addEventListener('click',e=>{e.preventDefault();home.focus({preventScroll:true});window.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'});});
       if('IntersectionObserver' in window && !motion.matches){
         const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('s12-enter');observer.unobserve(entry.target);}}},{threshold:.12});
-        const targets=document.querySelectorAll('#home .hero-content,#home .portrait-frame,main > section > .section-heading,#about .about-story,#data-lab .lab-header,#market-lab > h2');
+        const targets=document.querySelectorAll('main > section > .section-heading,#about .about-story,#data-lab .lab-header,#market-lab > h2');
         targets.forEach(el=>{observer.observe(el);el.addEventListener('animationend',()=>el.classList.remove('s12-enter'),{once:true});});
         motion.addEventListener('change',()=>{if(motion.matches){observer.disconnect();document.querySelectorAll('.s12-enter').forEach(el=>el.classList.remove('s12-enter'));}});
       }
@@ -1006,5 +1064,55 @@
         }
       })();
     </script>
+<script id="stage16-motion-script">
+(()=>{
+ const motion=matchMedia('(prefers-reduced-motion: reduce)'), fine=matchMedia('(hover:hover) and (pointer:fine)');
+ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+ const allowed=()=>!motion.matches;
+ const home=$('#home .hero-visual');
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ const coords=(e,el)=>{const r=el.getBoundingClientRect();return [clamp((e.clientX-r.left)/r.width-.5,-.5,.5),clamp((e.clientY-r.top)/r.height-.5,-.5,.5)]};
+ const prop=(el,k,v)=>el.style.setProperty('--s16-'+k,v);
+ function pointer(el,move,reset){if(!el)return;el.addEventListener('pointermove',e=>{if(allowed()&&fine.matches&&e.pointerType==='mouse')move(e);});el.addEventListener('pointerleave',reset);el.addEventListener('focusin',reset);motion.addEventListener('change',reset);fine.addEventListener('change',reset);}
+ pointer(home,e=>{const [x,y]=coords(e,home);prop(home,'axis',`${-y} ${x} 0`);prop(home,'angle',`${Math.hypot(x,y)*12}deg`);prop(home,'ox',`${x*20}px`);prop(home,'oy',`${y*16}px`);},()=>{prop(home,'angle','0deg');prop(home,'ox','0px');prop(home,'oy','0px');});
+ $$('#projects .work-card').forEach(el=>pointer(el,e=>{if(el.querySelector('details[open]')||el.contains(document.activeElement)){el.classList.remove('s16-tilt');return;}const [x,y]=coords(e,el);prop(el,'rx',`${-y*7}deg`);prop(el,'ry',`${x*7}deg`);el.classList.add('s16-tilt');},()=>el.classList.remove('s16-tilt')));
+ $$('#home .hero-buttons .button').forEach(el=>pointer(el,e=>{const [x,y]=coords(e,el);prop(el,'mx',`${x*9}px`);prop(el,'my',`${y*6}px`);el.classList.add('s16-magnet');},()=>{prop(el,'mx','0px');prop(el,'my','0px');}));
+ const particles=document.createElement('div');particles.className='s16-particles';particles.setAttribute('aria-hidden','true');
+ [[8,21],[88,18],[12,73],[91,65],[25,8],[76,89],[7,47],[94,43]].forEach(([x,y],i)=>{const dot=document.createElement('i');dot.style.left=x+'%';dot.style.top=y+'%';prop(dot,'delay',`${-i*.83}s`);particles.append(dot);});if(home){home.append(particles);if('IntersectionObserver'in window)new IntersectionObserver(es=>particles.classList.toggle('s16-visible',es[0].isIntersecting)).observe(home);else particles.classList.add('s16-visible');}
+ const reveal=(el,i=0)=>{if(!allowed())return;prop(el,'delay',`${Math.min(i,4)*75}ms`);el.classList.add('s16-reveal');el.addEventListener('animationend',()=>el.classList.remove('s16-reveal'),{once:true});};
+ const hero=$$('#home .hero-content > *');hero.forEach(reveal);
+ const cards=$$('#projects .work-card,#about .experience-item,#about .stat-box,#impact article,#credentials article,#skills article,#insights article');
+ if('IntersectionObserver'in window){const obs=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(e.isIntersecting){reveal(e.target,i++);obs.unobserve(e.target);}});},{threshold:.08});cards.forEach(c=>obs.observe(c));}
+ // Animate only verified static metrics; preserve their original strings and accessible names.
+ const counts=$$('.work-metrics strong,.stat-box strong,#impact strong,#credentials strong').filter(el=>/^(?:₹)?[\d,]+(?:\.\d+)?(?:×|%|L| lakh| weeks)?$/.test(el.textContent.trim()));
+ const running=new Map();
+ function count(el){if(!allowed())return;const original=el.textContent.trim(),m=original.match(/^(₹?)([\d,]+(?:\.\d+)?)(.*)$/);if(!m)return;const goal=Number(m[2].replaceAll(',','')),dec=(m[2].split('.')[1]||'').length, pad=/^0\d+$/.test(m[2])?m[2].length:0;const oldLabel=el.getAttribute('aria-label');el.setAttribute('aria-label',original);const start=performance.now();const finish=()=>{el.textContent=original;if(oldLabel===null)el.removeAttribute('aria-label');else el.setAttribute('aria-label',oldLabel);running.delete(el);};running.set(el,finish);function frame(now){if(!running.has(el))return;if(!allowed()||now-start>=850){finish();return;}const n=goal*(1-Math.pow(1-(now-start)/850,3));const val=pad?String(Math.round(n)).padStart(pad,'0'):n.toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec,useGrouping:m[2].includes(',')});el.textContent=m[1]+val+m[3];requestAnimationFrame(frame);}requestAnimationFrame(frame);}
+ if('IntersectionObserver'in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);o.unobserve(e.target);}}),{threshold:.5});counts.forEach(c=>o.observe(c));}
+ const timeline=$('#about .experience-timeline');let ticking=false;function line(){ticking=false;if(!timeline||!allowed())return;const r=timeline.getBoundingClientRect();prop(timeline,'line',clamp((innerHeight*.75-r.top)/Math.max(r.height,1),0,1));timeline.classList.add('s16-timeline');}function queue(){if(!ticking){ticking=true;requestAnimationFrame(line);}}addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);queue();
+ const theme=$('#theme-toggle');if(theme)theme.addEventListener('click',()=>{if(allowed()){document.documentElement.classList.add('s16-theme-motion');clearTimeout(theme.s16timer);theme.s16timer=setTimeout(()=>document.documentElement.classList.remove('s16-theme-motion'),450);}},true);
+ motion.addEventListener('change',()=>{if(motion.matches){running.forEach(fn=>fn());$$('.s16-reveal').forEach(el=>el.classList.remove('s16-reveal'));document.documentElement.classList.remove('s16-theme-motion');}else queue();});
+})();
+</script>
+<script id="stage17-ambient-script">
+(()=>{
+ const hero=document.querySelector('#home .hero-visual');
+ if(!hero)return;
+ const button=hero.querySelector('.s17-control');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let visible=true, paused=false;
+ function sync(){
+   const playing=visible&&!paused&&!motion.matches&&!document.hidden;
+   hero.classList.toggle('s17-playing',playing);
+   button.hidden=motion.matches;
+   button.textContent=paused?'Play motion':'Pause motion';
+   button.setAttribute('aria-pressed',String(paused));
+ }
+ button.addEventListener('click',()=>{paused=!paused;sync();});
+ if('IntersectionObserver' in window){new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(hero);}
+ document.addEventListener('visibilitychange',sync);
+ motion.addEventListener('change',sync);
+ sync();
+})();
+</script>
 </body>
 </html>

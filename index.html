@@ -463,6 +463,108 @@ html.s16-theme-motion body,html.s16-theme-motion header,html.s16-theme-motion na
 @media(prefers-reduced-motion:no-preference){#event-viewer[open]{animation:s16-dialog .32s ease-out both}}
 @media(prefers-reduced-motion:reduce){#events .s18-figure img{transition:none}}
 </style>
+<style id="stage20-kinetic">
+/* Decorative kinetic graphics; the real economy and simulator data stay untouched. */
+.s20-ribbon{display:flex;align-items:center;gap:16px;padding:12px clamp(18px,9vw,140px);border-bottom:1px solid rgba(182,155,96,.35);background:#142438;color:#e1ca91;min-width:0;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:1.6px;}
+.s20-window{overflow:hidden;min-width:0;flex:1;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);}
+.s20-track{display:flex;width:max-content;max-width:none;align-items:center;}
+.s20-copy{display:flex;flex:none;align-items:center;gap:28px;padding-right:28px;white-space:nowrap;}
+.s20-copy b{color:#e1ca91;font-weight:600;}.s20-copy i{font-style:normal;color:#bd8c32;font-size:15px;}
+.s20-toggle{flex:none;min-height:36px;border:1px solid #9e8758;background:transparent;color:#f5e6c3;padding:5px 10px;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:0;cursor:pointer;}
+.s20-toggle[hidden]{display:none!important;}
+#projects .mock-visual .s20-signal{stroke:#fff0bd;stroke-width:3;stroke-dasharray:16 84;stroke-linecap:round;}
+#data-lab .lab-header{position:relative;}
+#data-lab .s20-flow{display:block;width:min(100%,360px);height:auto;max-height:108px;overflow:visible;color:#d2b780;}
+.s20-flow .s20-grid{stroke:#8ca7b7;opacity:.20;fill:none;}
+.s20-flow .s20-route{stroke:#d2b780;stroke-width:1.2;fill:none;opacity:.6;}
+.s20-flow .s20-stream{stroke:#f5d68a;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:10 90;fill:none;}
+.s20-flow .s20-node{fill:#142438;stroke:#d2b780;stroke-width:1.4;}
+.s20-flow .s20-pulse{fill:none;stroke:#e3bd66;stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:.7;}
+@media(min-width:1000px){#data-lab .lab-header{padding-right: min(36%,390px);}#data-lab .s20-flow{position:absolute;right:0;top:12px;width: min(32%,360px);}}
+@keyframes s20-marquee{to{transform:translateX(-50%)}}
+@keyframes s20-signal{to{stroke-dashoffset:-100}}
+@keyframes s20-pulse{0%,100%{transform:scale(.8);opacity:.2}50%{transform:scale(1.8);opacity:.9}}
+@media(prefers-reduced-motion:no-preference){
+.s20-track{animation:s20-marquee 23s linear infinite;}
+.s20-signal{animation:s20-signal 3.2s linear infinite;}
+.s20-stream{animation:s20-signal 3s linear infinite;}
+.s20-stream.s20-delay{animation-delay:-1.5s;}
+.s20-pulse{animation:s20-pulse 2.4s ease-in-out infinite;}
+.s20-pulse.s20-delay{animation-delay:-1.2s;}
+.s20-motion:not(.s20-running) :is(.s20-track,.s20-signal,.s20-stream,.s20-pulse){animation-play-state:paused!important;}
+.s20-window:hover .s20-track{animation-play-state:paused;}
+}
+@media(max-width:650px){.s20-ribbon{padding:8px 16px;gap:10px;letter-spacing:1px;}.s20-copy{gap:16px;padding-right:16px;}.s20-flow{margin-top:12px;}}
+@media(prefers-reduced-motion:reduce){.s20-track{width:auto;}.s20-copy{white-space:normal;flex-wrap:wrap;gap:8px 14px;padding:0;}.s20-copy[aria-hidden="true"]{display:none;}.s20-window{mask-image:none;}.s20-toggle{display:none!important;}.s20-stream,.s20-pulse{display:none;}}
+</style>
+<style id="stage22-motion">
+#s22-transition{position:fixed;inset:0;z-index:99;pointer-events:none;visibility:hidden;overflow:hidden;perspective:1300px;}
+#s22-transition.s22-active{visibility:visible;}
+#s22-transition .s22-panel{position:absolute;inset:0;background:#142438;color:#f5f2ea;display:grid;place-content:center;text-align:center;border-top:5px solid #bd8c32;transform-origin:left center;backface-visibility:hidden;}
+#s22-transition .s22-panel b{font:normal clamp(28px,5vw,66px)/1.15 Georgia,serif;display:block;max-width:85vw;}
+#s22-transition .s22-panel small{color:#d2b780;font:600 11px/2 system-ui,sans-serif;letter-spacing:2px;}
+#s22-nav-line{position:absolute;bottom:5px;left:0;height:3px;background:#bd8c32;box-shadow:0 0 7px #bd8c3260;pointer-events:none;opacity:0;transition:transform .42s cubic-bezier(.2,.75,.2,1),width .42s,opacity .2s;z-index:2;}
+#portfolio-nav.s22-indicator #s22-nav-line{opacity:1;}
+.s22-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0;color:inherit;font:12px/1.4 system-ui,sans-serif;}
+.s22-tools button,.s22-tools select{background:transparent;border:1px solid #b69b60;color:inherit;padding:8px 12px;font:600 12px/1.4 system-ui,sans-serif;min-height:40px;cursor:pointer;border-radius:3px;max-width:100%;}
+.s22-tools select option{color:#142438;background:#f5f2ea;}
+.s22-tools button:focus-visible,.s22-tools select:focus-visible,.s22-horizontal:focus-visible{outline:2px solid #bd8c32;outline-offset:3px;}
+.s22-tools button[aria-pressed=true]{background:#142438;color:#f5f2ea;}
+#data-lab .s22-constellation{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:18px;min-height:255px;padding:clamp(20px,3vw,38px);margin:24px 0;background:radial-gradient(ellipse at 76% 48%,#233d56,#142438 65%);border:1px solid #b69b6066;color:#f5f2ea;overflow:hidden;box-sizing:border-box;}
+.s22-constellation .s22-canvas{display:block;width:100%;height:clamp(200px,24vw,300px);min-width:0;touch-action:pan-y;}
+.s22-constellation .s22-copy{position:relative;z-index:1;}
+.s22-constellation .s22-copy h3{font:normal clamp(26px,4vw,46px)/1.13 Georgia,serif;color:#f5f2ea;margin:8px 0 12px;}
+.s22-constellation .s22-copy p{color:#d2b780;font:13px/1.7 system-ui,sans-serif;max-width:36ch;}
+.s22-constellation .s22-copy .s22-kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;}
+.s22-geometry{position:absolute;width:48px;height:48px;pointer-events:none;right:8%;top:13%;perspective:300px;opacity:.7;}
+.s22-geometry.s22-second{right:42%;top:auto;bottom:13%;width:34px;height:34px;opacity:.5;}
+.s22-cube{position:absolute;inset:0;transform-style:preserve-3d;--s22-half:24px;animation:s22-cube 12s linear infinite;animation-play-state:paused;}
+.s22-second .s22-cube{--s22-half:17px;animation-duration:17s;animation-direction:reverse;}
+.s22-cube i{position:absolute;inset:0;border:1px solid #d2b780;box-shadow:inset 0 0 10px #d2b78018;background:#b69b6009;}
+.s22-cube i:nth-child(1){transform:translateZ(var(--s22-half))}
+.s22-cube i:nth-child(2){transform:rotateY(180deg) translateZ(var(--s22-half))}
+.s22-cube i:nth-child(3){transform:rotateY(90deg) translateZ(var(--s22-half))}
+.s22-cube i:nth-child(4){transform:rotateY(-90deg) translateZ(var(--s22-half))}
+.s22-cube i:nth-child(5){transform:rotateX(90deg) translateZ(var(--s22-half))}
+.s22-cube i:nth-child(6){transform:rotateX(-90deg) translateZ(var(--s22-half))}
+@keyframes s22-cube{
+0%{transform:translateY(0) rotateX(22deg) rotateY(0deg)}
+50%{transform:translateY(-12px) rotateX(202deg) rotateY(180deg)}
+100%{transform:translateY(0) rotateX(382deg) rotateY(360deg)}
+}
+.s22-constellation.s22-playing .s22-cube{animation-play-state:running;}
+#events .s18-gallery.s22-horizontal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding:4px 4px 15px;scrollbar-color:#b69b60 transparent;scrollbar-width:thin;}
+#events .s22-horizontal .s18-figure{flex:0 0 clamp(240px,43%,460px);scroll-snap-align:start;}
+#events .s22-horizontal .s18-figure:not(.portrait) img{scale:1.06;translate:0 var(--s22-parallax,0px);transition:scale .25s ease;}
+#events .s22-horizontal .s18-figure:not(.portrait) a:hover img{scale:1.09;}
+#events .s22-gallery-tools{justify-content:flex-end;margin:12px 0 0;}
+.s22-gallery-tools span{margin-right:auto;}
+#projects .work-grid.s22-stack{display:flex;flex-direction:column;align-items:stretch;gap:36px;max-width:850px;margin-inline:auto;isolation:isolate;}
+#projects .s22-stack :is(.work-image,.mock-visual){aspect-ratio:auto;height:clamp(160px,29vh,300px);box-sizing:border-box;}
+#projects .s22-stack .work-copy{padding:clamp(16px,2vw,24px);}
+#projects .s22-stack .work-card{background:var(--s22-card-bg,#f5f2ea);box-shadow:0 -10px 32px rgba(10,22,37,.14);min-width:0;position:relative;}
+#projects .s22-stack .work-card.s22-sticky{position:sticky;top:var(--s22-stack-top,100px);z-index:var(--s22-layer,1);}
+#projects .s22-stack .work-card:focus-within,#projects .s22-stack .work-card:has(details[open]){position:relative;top:auto;}
+@media(max-width:850px){
+#s22-nav-line{display:none;}
+#projects .s22-stack{gap:20px;}
+#projects .s22-stack .work-card.s22-sticky{position:relative;top:auto;}
+}
+@media(max-width:650px){
+#data-lab .s22-constellation{grid-template-columns:minmax(0,1fr);gap:0;}
+.s22-geometry.s22-second{right:75%;}
+.s22-geometry{top:45%;}
+#events .s22-horizontal .s18-figure{flex-basis:min(85%,350px);}
+.s22-tools{gap:7px;}
+}
+@media(prefers-reduced-motion:reduce){
+#s22-transition{display:none!important;}
+#s22-nav-line{transition:none;}
+.s22-cube{animation:none!important;}
+.s22-horizontal .s18-figure img{translate:none!important;scale:1!important;}
+#projects .s22-stack .work-card.s22-sticky{position:relative;top:auto;}
+}
+</style>
 </head>
 <body>
     <a class="s14-skip" href="#portfolio-main">Skip to main content</a>
@@ -552,9 +654,10 @@ html.s16-theme-motion body,html.s16-theme-motion header,html.s16-theme-motion na
             </div>
         </section>
 
+        <div class="s20-ribbon s20-motion" role="group" aria-label="Professional interests"><div class="s20-window"><div class="s20-track"><div class="s20-copy"><b>Economics</b><i aria-hidden="true">✦</i><b>Data science</b><i aria-hidden="true">✦</i><b>Business strategy</b><i aria-hidden="true">✦</i><b>Financial markets</b><i aria-hidden="true">✦</i><b>Entrepreneurship</b><i aria-hidden="true">✦</i><b>Research &amp; analysis</b><i aria-hidden="true">✦</i></div><div class="s20-copy" aria-hidden="true"><b>Economics</b><i aria-hidden="true">✦</i><b>Data science</b><i aria-hidden="true">✦</i><b>Business strategy</b><i aria-hidden="true">✦</i><b>Financial markets</b><i aria-hidden="true">✦</i><b>Entrepreneurship</b><i aria-hidden="true">✦</i><b>Research &amp; analysis</b><i aria-hidden="true">✦</i></div></div></div><button class="s20-toggle" type="button" aria-pressed="false" hidden>Pause accents</button></div>
         <!-- FEATURED PROJECTS -->
         <section class="section projects-section" id="projects">
-<p class="eyebrow">01 — SELECTED WORK</p><h2 class="section-heading">Ideas into action.</h2><p class="section-description">Selected projects across economics, strategy, analytics and entrepreneurship. Explore the challenge, the approach and the lessons behind each one.</p><div class="work-grid"><article class="work-card" id="work-auresta"><a class="work-image" href="projects-media/auresta.jpg" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="projects-media/auresta.jpg" alt="Auresta product introduction and homepage preview"></a><div class="work-copy"><div class="work-meta">Digital business systems · Team project</div><h3>Auresta</h3><p>An event marketplace prototype that connects vendor discovery, budgeting and booking workflows.</p><div class="work-metrics"><div><strong>3</strong><small>Core planning workflows</small></div><div><strong>Prototype</strong><small>Academic project</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Event planning often requires customers to coordinate vendors, compare prices and manage bookings across disconnected channels.</p><h4>Our approach</h4><p>Our team designed a unified experience for vendor discovery, package comparison, customised event planning and booking tracking, with separate customer, vendor and admin views.</p><h4>Outcome & learning</h4><p>A working academic prototype illustrated how business processes and user needs can be connected within one digital system. Vendor listings, bookings and dashboard metrics are demonstration content, not evidence of commercial activity.</p><h4>Team</h4><p>Collaborated with Raghav Gupta, Ria Sharma, Anushka Ajmera and Avana Paik for the Digital Business Systems project.</p><a class="work-link" href="projects-media/auresta-features.jpg" target="_blank" rel="noopener noreferrer">View product features ↗</a><br><a class="work-link" href="https://lnkd.in/dpVCPeAx" target="_blank" rel="noopener noreferrer">Explore prototype (external) ↗</a></details></div></article><article class="work-card" id="work-ledgers"><a class="work-image" href="projects-media/ledgers-presentation.jpg" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="projects-media/ledgers-presentation.jpg" alt="Presentation of the business what-if calculator in Excel"></a><div class="work-copy"><div class="work-meta">Business intelligence · First place · 2026</div><h3>Ledgers to Insights</h3><p>An Excel-based business performance dashboard built for a small-business dashboard design competition.</p><div class="work-metrics"><div><strong>2,000</strong><small>Enrollment records analysed</small></div><div><strong>4</strong><small>What-if scenarios</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Make complex sales and financial information useful to a business owner, rather than simply presenting more charts.</p><h4>Our approach</h4><p>Our team built an Excel workbook with interactive filters, pivot tables, business indicators, recommendations and a scenario calculator covering refund recovery, revenue targets, discounts and counselor coaching.</p><h4>Outcome & learning</h4><p>Our team won first place. The project reinforced the importance of decision-oriented analysis and accessible dashboard design.</p><h4>Team & data</h4><p>Collaborated with Raghav Gupta and Anushka Ajmera. The source of the underlying competition dataset and permission to redistribute it have not yet been confirmed; raw data and financial projections are not published here.</p></details></div></article><article class="work-card" id="work-mockstreet"><div class="mock-visual" aria-label="Illustrative market simulation graphic"><span>ECODE / SIMULATION DESIGN</span><strong>MockStreet.</strong><svg viewBox="0 0 360 55" preserveAspectRatio="none" aria-hidden="true"><path d="M0 39L35 22 65 35 95 12 130 30 160 45 200 18 240 29 275 6 310 27 360 10" stroke="#D2B780" stroke-width="2" fill="none"/></svg><span>ILLUSTRATION · NOT TRADING RESULTS</span></div><div class="work-copy"><div class="work-meta">Financial markets · ECODE team project</div><h3>MockStreet</h3><p>A paper-trading simulation developed for Venture Wars to teach decision-making under changing market conditions.</p><div class="work-metrics"><div><strong>18</strong><small>Trading rounds</small></div><div><strong>20</strong><small>Companies simulated</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Create a practical market experience for first-year students rather than a conventional quiz.</p><h4>Our approach</h4><p>As Overall Head of ECODE, I led Venture Wars planning and co-designed MockStreet with the team. We developed fictional market-moving news, information auctions, judging criteria and live case-study rounds.</p><h4>Outcome & learning</h4><p>The simulation ran as part of a two-day startup strategy competition. We adapted the format when components needed rebuilding close to execution. All trades and market events were simulated.</p><p><a href="#event-venture">Explore Venture Wars and event photographs →</a></p></details></div></article><article class="work-card" id="work-cravico"><a class="work-image" href="portfolio-media/cravico.jpg" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="portfolio-media/cravico.jpg" alt="Cravico branded snack product prototype"></a><div class="work-copy"><div class="work-meta">FMCG venture concept · Third place</div><h3>Cravico</h3><p>A healthier snacking concept built around traditional grains, taste and modern flavours.</p><div class="work-metrics"><div><strong>3rd</strong><small>InnoPitch, Nov 2025</small></div><div><strong>FMCG</strong><small>Venture concept</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Make convenient snacks that appeal to consumers on taste as well as ingredient choices.</p><h4>Our approach</h4><p>Our team built a product sample, calculated cost of goods sold and developed a pitch. I contributed to brainstorming, identifying weaknesses in the business concept and presenting our idea. At InnoWave we offered samples to other students and gathered informal feedback.</p><h4>Outcome & learning</h4><p>We placed third at InnoPitch and received encouraging early feedback. We did not secure the hoped-for funding at InnoWave; product sampling was informal and does not establish commercial demand.</p><h4>Team</h4><p>Collaborated with Raghav Gupta and Ria Sharma.</p></details></div></article><article class="work-card" id="work-crash"><a class="work-image" href="portfolio-media/crash-crusaders.jpg" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="portfolio-media/crash-crusaders.jpg" alt="ECOTHON team with trophy and certificate"></a><div class="work-copy"><div class="work-meta">Entrepreneurship · First place · ECOTHON 2025</div><h3>Crash Crusaders</h3><p>A three-hour gifting business challenge at Jain University, focused on quick sourcing and customer-first selling.</p><div class="work-metrics"><div><strong>₹2,886</strong><small>Team revenue</small></div><div><strong>5.6×</strong><small>Revenue / ₹515 invested</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Start with ₹500 in seed money and build a real business within three hours.</p><h4>Our approach</h4><p>We sourced earrings and flowers, assembled decorative gifts and bookmarks, and used complimentary coffee and sugar to encourage customer conversations. We reinvested ₹15.</p><h4>Outcome & learning</h4><p>Our team secured first place. We generated ₹2,886 of revenue on ₹515 of total investment; the ratio measures revenue relative to capital, not profit or investment return.</p><h4>Team</h4><p>Collaborated with Ria Sharma and Raghav Gupta.</p></details></div></article><article class="work-card" id="work-campuskit"><a class="work-image" href="projects-media/campuskit.jpg" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="projects-media/campuskit.jpg" alt="CampusKit team presenting the student software concept"></a><div class="work-copy"><div class="work-meta">Rapid product development · Flip The Fund</div><h3>CampusKit</h3><p>A student-focused software prototype built overnight to tackle everyday academic and productivity problems.</p><div class="work-metrics"><div><strong>Overnight</strong><small>Prototype build</small></div><div><strong>₹500</strong><small>Challenge seed budget</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Students manage attendance, grades, productivity and professional profiles across multiple tools.</p><h4>Our approach</h4><p>Our team created a software prototype bringing attendance calculation, CGPA tracking, productivity insights and a LinkedIn profile checker together.</p><h4>Outcome & learning</h4><p>We did not advance because our pitch omitted the required slide explaining the ₹500 budget. The experience taught me that execution includes clear communication and meeting the requirements of a business challenge.</p><h4>Team</h4><p>Collaborated with Ria Sharma and Raghav Gupta.</p></details></div></article></div><aside class="work-note"><div class="work-meta">FINANCE / AI · PROJECT OVERVIEW</div><h3>AI-Powered Trading Signal Platform</h3><p>Personal project exploring a TradingView-integrated dashboard using Claude and MCP to generate trading signals and reduce manual chart monitoring. This is a technical project overview; live performance and signal accuracy have not been independently evaluated.</p></aside></section>
+<p class="eyebrow">01 — SELECTED WORK</p><h2 class="section-heading">Ideas into action.</h2><p class="section-description">Selected projects across economics, strategy, analytics and entrepreneurship. Explore the challenge, the approach and the lessons behind each one.</p><div class="work-grid"><article class="work-card" id="work-auresta"><a class="work-image" href="projects-media/auresta.jpg" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="projects-media/auresta.jpg" alt="Auresta product introduction and homepage preview"></a><div class="work-copy"><div class="work-meta">Digital business systems · Team project</div><h3>Auresta</h3><p>An event marketplace prototype that connects vendor discovery, budgeting and booking workflows.</p><div class="work-metrics"><div><strong>3</strong><small>Core planning workflows</small></div><div><strong>Prototype</strong><small>Academic project</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Event planning often requires customers to coordinate vendors, compare prices and manage bookings across disconnected channels.</p><h4>Our approach</h4><p>Our team designed a unified experience for vendor discovery, package comparison, customised event planning and booking tracking, with separate customer, vendor and admin views.</p><h4>Outcome & learning</h4><p>A working academic prototype illustrated how business processes and user needs can be connected within one digital system. Vendor listings, bookings and dashboard metrics are demonstration content, not evidence of commercial activity.</p><h4>Team</h4><p>Collaborated with Raghav Gupta, Ria Sharma, Anushka Ajmera and Avana Paik for the Digital Business Systems project.</p><a class="work-link" href="projects-media/auresta-features.jpg" target="_blank" rel="noopener noreferrer">View product features ↗</a><br><a class="work-link" href="https://lnkd.in/dpVCPeAx" target="_blank" rel="noopener noreferrer">Explore prototype (external) ↗</a></details></div></article><article class="work-card" id="work-ledgers"><a class="work-image" href="projects-media/ledgers-presentation.jpg" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="projects-media/ledgers-presentation.jpg" alt="Presentation of the business what-if calculator in Excel"></a><div class="work-copy"><div class="work-meta">Business intelligence · First place · 2026</div><h3>Ledgers to Insights</h3><p>An Excel-based business performance dashboard built for a small-business dashboard design competition.</p><div class="work-metrics"><div><strong>2,000</strong><small>Enrollment records analysed</small></div><div><strong>4</strong><small>What-if scenarios</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Make complex sales and financial information useful to a business owner, rather than simply presenting more charts.</p><h4>Our approach</h4><p>Our team built an Excel workbook with interactive filters, pivot tables, business indicators, recommendations and a scenario calculator covering refund recovery, revenue targets, discounts and counselor coaching.</p><h4>Outcome & learning</h4><p>Our team won first place. The project reinforced the importance of decision-oriented analysis and accessible dashboard design.</p><h4>Team & data</h4><p>Collaborated with Raghav Gupta and Anushka Ajmera. The source of the underlying competition dataset and permission to redistribute it have not yet been confirmed; raw data and financial projections are not published here.</p></details></div></article><article class="work-card" id="work-mockstreet"><div class="mock-visual s20-motion" aria-label="Illustrative market simulation graphic"><span>ECODE / SIMULATION DESIGN</span><strong>MockStreet.</strong><svg viewBox="0 0 360 55" preserveAspectRatio="none" aria-hidden="true"><path d="M0 39L35 22 65 35 95 12 130 30 160 45 200 18 240 29 275 6 310 27 360 10" stroke="#D2B780" stroke-width="2" fill="none"/><path class="s20-signal" pathLength="100" d="M0 39L35 22 65 35 95 12 130 30 160 45 200 18 240 29 275 6 310 27 360 10" fill="none"/></svg><span>ILLUSTRATION · NOT TRADING RESULTS</span></div><div class="work-copy"><div class="work-meta">Financial markets · ECODE team project</div><h3>MockStreet</h3><p>A paper-trading simulation developed for Venture Wars to teach decision-making under changing market conditions.</p><div class="work-metrics"><div><strong>18</strong><small>Trading rounds</small></div><div><strong>20</strong><small>Companies simulated</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Create a practical market experience for first-year students rather than a conventional quiz.</p><h4>Our approach</h4><p>As Overall Head of ECODE, I led Venture Wars planning and co-designed MockStreet with the team. We developed fictional market-moving news, information auctions, judging criteria and live case-study rounds.</p><h4>Outcome & learning</h4><p>The simulation ran as part of a two-day startup strategy competition. We adapted the format when components needed rebuilding close to execution. All trades and market events were simulated.</p><p><a href="#event-venture">Explore Venture Wars and event photographs →</a></p></details></div></article><article class="work-card" id="work-cravico"><a class="work-image" href="portfolio-media/cravico.jpg" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="portfolio-media/cravico.jpg" alt="Cravico branded snack product prototype"></a><div class="work-copy"><div class="work-meta">FMCG venture concept · Third place</div><h3>Cravico</h3><p>A healthier snacking concept built around traditional grains, taste and modern flavours.</p><div class="work-metrics"><div><strong>3rd</strong><small>InnoPitch, Nov 2025</small></div><div><strong>FMCG</strong><small>Venture concept</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Make convenient snacks that appeal to consumers on taste as well as ingredient choices.</p><h4>Our approach</h4><p>Our team built a product sample, calculated cost of goods sold and developed a pitch. I contributed to brainstorming, identifying weaknesses in the business concept and presenting our idea. At InnoWave we offered samples to other students and gathered informal feedback.</p><h4>Outcome & learning</h4><p>We placed third at InnoPitch and received encouraging early feedback. We did not secure the hoped-for funding at InnoWave; product sampling was informal and does not establish commercial demand.</p><h4>Team</h4><p>Collaborated with Raghav Gupta and Ria Sharma.</p></details></div></article><article class="work-card" id="work-crash"><a class="work-image" href="portfolio-media/crash-crusaders.jpg" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="portfolio-media/crash-crusaders.jpg" alt="ECOTHON team with trophy and certificate"></a><div class="work-copy"><div class="work-meta">Entrepreneurship · First place · ECOTHON 2025</div><h3>Crash Crusaders</h3><p>A three-hour gifting business challenge at Jain University, focused on quick sourcing and customer-first selling.</p><div class="work-metrics"><div><strong>₹2,886</strong><small>Team revenue</small></div><div><strong>5.6×</strong><small>Revenue / ₹515 invested</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Start with ₹500 in seed money and build a real business within three hours.</p><h4>Our approach</h4><p>We sourced earrings and flowers, assembled decorative gifts and bookmarks, and used complimentary coffee and sugar to encourage customer conversations. We reinvested ₹15.</p><h4>Outcome & learning</h4><p>Our team secured first place. We generated ₹2,886 of revenue on ₹515 of total investment; the ratio measures revenue relative to capital, not profit or investment return.</p><h4>Team</h4><p>Collaborated with Ria Sharma and Raghav Gupta.</p></details></div></article><article class="work-card" id="work-campuskit"><a class="work-image" href="projects-media/campuskit.jpg" target="_blank" rel="noopener noreferrer"><img decoding="async" loading="lazy" src="projects-media/campuskit.jpg" alt="CampusKit team presenting the student software concept"></a><div class="work-copy"><div class="work-meta">Rapid product development · Flip The Fund</div><h3>CampusKit</h3><p>A student-focused software prototype built overnight to tackle everyday academic and productivity problems.</p><div class="work-metrics"><div><strong>Overnight</strong><small>Prototype build</small></div><div><strong>₹500</strong><small>Challenge seed budget</small></div></div><details><summary>Explore case study</summary><h4>The problem</h4><p>Students manage attendance, grades, productivity and professional profiles across multiple tools.</p><h4>Our approach</h4><p>Our team created a software prototype bringing attendance calculation, CGPA tracking, productivity insights and a LinkedIn profile checker together.</p><h4>Outcome & learning</h4><p>We did not advance because our pitch omitted the required slide explaining the ₹500 budget. The experience taught me that execution includes clear communication and meeting the requirements of a business challenge.</p><h4>Team</h4><p>Collaborated with Ria Sharma and Raghav Gupta.</p></details></div></article></div><aside class="work-note"><div class="work-meta">FINANCE / AI · PROJECT OVERVIEW</div><h3>AI-Powered Trading Signal Platform</h3><p>Personal project exploring a TradingView-integrated dashboard using Claude and MCP to generate trading signals and reduce manual chart monitoring. This is a technical project overview; live performance and signal accuracy have not been independently evaluated.</p></aside></section>
 
         <!-- ABOUT ME, EDUCATION AND PROFESSIONAL EXPERIENCE -->
         <section class="section about-section" id="about">
@@ -849,6 +952,12 @@ html.s16-theme-motion body,html.s16-theme-motion header,html.s16-theme-motion na
                 <h2 class="section-heading">The world through data.</h2>
                 <p class="lab-description">An interactive space to explore economies, financial markets and the connections that shape our world.</p>
                 <p class="lab-note"><a href="#market-lab" style="color:#C5AB73;text-decoration:underline;text-underline-offset:4px;">Explore the portfolio simulation ↓</a></p>
+            <svg class="s20-flow s20-motion" viewBox="0 0 360 108" aria-hidden="true" focusable="false">
+<path class="s20-grid" d="M10 18H350M10 54H350M10 90H350M60 5V103M180 5V103M300 5V103" stroke-dasharray="2 6"/>
+<path class="s20-route" d="M25 76C90 76 99 21 180 54S270 85 335 26"/><path class="s20-route" d="M25 26C90 26 100 87 180 54S270 21 335 76"/>
+<path class="s20-stream" pathLength="100" d="M25 76C90 76 99 21 180 54S270 85 335 26"/><path class="s20-stream s20-delay" pathLength="100" d="M25 26C90 26 100 87 180 54S270 21 335 76"/>
+<g><circle class="s20-node" cx="25" cy="26" r="4"/><circle class="s20-node" cx="25" cy="76" r="4"/><circle class="s20-pulse" cx="180" cy="54" r="9"/><circle class="s20-node" cx="180" cy="54" r="7"/><circle class="s20-pulse s20-delay" cx="335" cy="26" r="5"/><circle class="s20-node" cx="335" cy="26" r="4"/><circle class="s20-node" cx="335" cy="76" r="4"/></g>
+</svg>
             </div>
             <div class="lab-grid">
                 <div class="globe-panel">
@@ -1169,5 +1278,448 @@ addEventListener('hashchange',revealTarget);revealTarget();document.addEventList
 let previous=null;section.addEventListener('click',e=>{const a=e.target.closest('a[data-s18-photo]');if(!a||typeof viewer.showModal!=='function'||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();previous=a;const caption=a.querySelector('img').alt;heading.textContent=caption;photo.alt=caption;photo.src=a.href;viewer.showModal();});
 viewer.addEventListener('close',()=>{photo.removeAttribute('src');if(previous)previous.focus({preventScroll:true});});viewer.addEventListener('click',e=>{if(e.target===viewer){const r=viewer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close();}});
 })();</script>
+<script id="stage20-kinetic-script">
+(()=>{
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const controls=document.querySelector('.s20-toggle');
+ const targets=[...document.querySelectorAll('.s20-motion')];
+ const visible=new Map(targets.map(x=>[x,!('IntersectionObserver' in window)]));
+ let paused=false;
+ function sync(){targets.forEach(x=>x.classList.toggle('s20-running',visible.get(x)&&!paused&&!motion.matches&&!document.hidden));controls.hidden=motion.matches;controls.textContent=paused?'Play accents':'Pause accents';controls.setAttribute('aria-pressed',String(paused));}
+ controls.addEventListener('click',()=>{paused=!paused;sync();});
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{entries.forEach(e=>visible.set(e.target,e.isIntersecting));sync();});targets.forEach(x=>io.observe(x));}
+ document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);sync();
+})();
+</script>
+<script id="stage22-motion-script">
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const header=$('#portfolio-nav'),main=$('main');
+if(!header||!main||$('#s22-transition'))return;
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const fine=matchMedia('(hover:hover) and (pointer:fine)');
+let paused=false,mode='auto',running=[],serial=0,lastY=scrollY;
+let active=null,requested=null,settle=0,frame=0;
+const allowed=()=>!paused&&!reduce.matches&&!document.hidden;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const sections=$$('main > section[id]');
+const line=()=>header.getBoundingClientRect().bottom+Math.min(130,innerHeight*.2);
+
+function current(){
+let s=sections[0];
+for(const x of sections)
+if(x.getBoundingClientRect().top<=line())s=x;
+if(scrollY>=document.documentElement.scrollHeight-innerHeight-4)
+s=sections.at(-1);
+return s;
+}
+
+function make(tag,cls,text){
+const x=document.createElement(tag);
+if(cls)x.className=cls;
+if(text)x.textContent=text;
+return x;
+}
+
+const overlay=make('div');
+overlay.id='s22-transition';
+overlay.setAttribute('aria-hidden','true');
+const panel=make('div','s22-panel');
+const kicker=make('small','','SAKHI AGARWAL / PORTFOLIO');
+const title=make('b');
+panel.append(kicker,title);
+overlay.append(panel);
+document.body.append(overlay);
+
+const indicator=make('span');
+indicator.id='s22-nav-line';
+indicator.setAttribute('aria-hidden','true');
+header.append(indicator);
+
+const controls=make('div','s22-tools');
+controls.setAttribute('aria-label','Section animation preferences');
+const lab=$('#data-lab');
+const label=make('label','','Section transitions: ');
+const select=make('select');
+select.setAttribute('aria-label','Section transition style');
+
+[['auto','Auto · mixed styles'],
+['curtain','Curtain reveal'],
+['zoom','Cinematic zoom'],
+['page','3D page turn'],
+['off','Off']].forEach(([value,text])=>{
+const o=make('option','',text);
+o.value=value;
+select.append(o);
+});
+
+label.append(select);
+const pause=make('button','','Pause new motion');
+pause.type='button';
+pause.setAttribute('aria-pressed','false');
+controls.append(label,pause);
+const projects=$('#projects'),grid=$('.work-grid',projects);
+projects.insertBefore(controls,grid);
+
+function styleFor(s){
+if(mode!=='auto')return mode;
+if(['about','impact','events','credentials','skills'].includes(s.id))return 'page';
+if(['data-lab','market-lab','insights'].includes(s.id))return 'zoom';
+return 'curtain';
+}
+
+function cancel(){
+serial++;
+running.forEach(a=>a.cancel());
+running=[];
+overlay.classList.remove('s22-active');
+}
+
+function animate(el,keys,opts){
+if(!el||typeof el.animate!=='function')return null;
+const a=el.animate(keys,opts);
+running.push(a);
+return a;
+}
+
+function heading(s){
+return s.id==='home'?$('.hero-content h1',s):$('h2',s);
+}
+
+function reveal(s,kind,dir=1){
+if(!allowed()||kind==='off')return;
+const h=heading(s);
+if(!h||h.getBoundingClientRect().top>innerHeight||
+h.getBoundingClientRect().bottom<header.getBoundingClientRect().bottom)return;
+
+const keys=kind==='zoom'?
+[{scale:.84,opacity:.22,filter:'blur(3px)'},
+{scale:1,opacity:1,filter:'blur(0px)'}]:
+kind==='page'?
+[{transform:`perspective(950px) rotateY(${dir*28}deg) translateX(${dir*18}px)`,opacity:.2},
+{transform:'none',opacity:1}]:
+[{clipPath:'inset(0 0 100% 0)',translate:'0 20px',opacity:.4},
+{clipPath:'inset(0)',translate:'0 0',opacity:1}];
+
+animate(h,keys,{duration:690,easing:'cubic-bezier(.18,.8,.22,1)'});
+const desc=$('.section-description,.lab-description,.hero-description',s);
+if(desc)animate(desc,[
+{opacity:.35,translate:'0 14px'},
+{opacity:1,translate:'0 0'}
+],{duration:540,delay:85,easing:'ease-out',fill:'backwards'});
+}
+
+function navTransition(s,dir){
+if(!allowed()||styleFor(s)==='off')return;
+cancel();
+const kind=styleFor(s),token=serial;
+title.textContent=(heading(s)?.textContent||s.id).trim();
+overlay.classList.add('s22-active');
+panel.style.transformOrigin=dir>0?'left center':'right center';
+
+const keys=kind==='curtain'?
+[{clipPath:'inset(0 0 100% 0)'},
+{clipPath:'inset(0)',offset:.30},
+{clipPath:'inset(0)',offset:.48},
+{clipPath:'inset(100% 0 0 0)'}]:
+kind==='page'?
+[{transform:`rotateY(${dir*88}deg)`,opacity:0},
+{transform:'rotateY(0deg)',opacity:1,offset:.32},
+{transform:'rotateY(0deg)',opacity:1,offset:.48},
+{transform:`rotateY(${-dir*94}deg)`,opacity:0}]:
+[{transform:'scale(.75)',opacity:0},
+{transform:'scale(1)',opacity:1,offset:.33},
+{transform:'scale(1)',opacity:1,offset:.47},
+{transform:'scale(1.28)',opacity:0}];
+
+const a=animate(panel,keys,{
+duration:780,easing:'cubic-bezier(.35,0,.25,1)'
+});
+if(!a){overlay.classList.remove('s22-active');return;}
+a.onfinish=()=>{
+if(token!==serial)return;
+overlay.classList.remove('s22-active');
+};
+}
+
+function syncIndicator(s){
+let el=s.id==='home'?$('.logo',header):
+['about','impact','events','credentials','skills'].includes(s.id)?
+$('.s11-profile-toggle',header):
+$(`.nav-links > a[href="#${s.id==='market-lab'?'data-lab':s.id}"]`,header);
+
+if(!el||!el.getClientRects().length){
+header.classList.remove('s22-indicator');return;
+}
+const r=el.getBoundingClientRect(),h=header.getBoundingClientRect();
+indicator.style.width=r.width+'px';
+indicator.style.transform=`translateX(${r.left-h.left}px)`;
+header.classList.add('s22-indicator');
+}
+
+function update(){
+frame=0;
+const s=current(),dir=scrollY<lastY?-1:1;
+lastY=scrollY;
+syncIndicator(s);
+if(requested){
+if(s===requested.section){
+const q=requested;requested=null;
+reveal(s,styleFor(s),q.dir);
+}
+active=s;
+}else if(active!==s){
+if(active){
+running=running.filter(a=>a.playState==='running'||a.playState==='pending');
+reveal(s,styleFor(s),dir);
+}
+active=s;
+}
+parallax();
+}
+
+function queue(){
+if(!frame)frame=requestAnimationFrame(update);
+}
+
+document.addEventListener('click',e=>{
+if(e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.defaultPrevented)return;
+const a=e.target.closest('#portfolio-nav a[href^="#"],#s12-top');
+if(!a)return;
+let target;
+try{target=document.getElementById(decodeURIComponent(a.hash.slice(1)));}catch{return;}
+const s=target?.closest('main > section[id]');
+if(!s||!allowed()||mode==='off')return;
+const dir=s.getBoundingClientRect().top<line()?-1:1;
+requested={section:s,dir};
+navTransition(s,dir);
+clearTimeout(settle);
+settle=setTimeout(()=>{
+if(requested){
+const q=requested;requested=null;active=current();
+if(active===q.section)reveal(active,styleFor(active),q.dir);
+}
+},1800);
+queue();
+});
+
+addEventListener('scroll',queue,{passive:true});
+addEventListener('resize',()=>{queue();stackLayout();});
+addEventListener('hashchange',queue);
+addEventListener('wheel',()=>{requested=null;},{passive:true});
+
+const gallery=$('#events .s18-gallery');
+let photos=[];
+
+if(gallery){
+gallery.classList.add('s22-horizontal');
+gallery.tabIndex=0;
+gallery.setAttribute('aria-label','Campus photographs, scroll horizontally');
+const bar=make('div','s22-tools s22-gallery-tools');
+const hint=make('span','','Scroll to explore more photographs');
+const prev=make('button','','← Previous');
+const next=make('button','','Next →');
+for(const b of [prev,next])b.type='button';
+bar.append(hint,prev,next);
+gallery.before(bar);
+const move=dir=>gallery.scrollBy({
+left:dir*Math.max(220,gallery.clientWidth*.68),
+behavior:allowed()?'smooth':'auto'
+});
+prev.addEventListener('click',()=>move(-1));
+next.addEventListener('click',()=>move(1));
+photos=$$('.s18-figure:not(.portrait) img',gallery);
+}
+
+function parallax(){
+for(const img of photos){
+const r=img.getBoundingClientRect();
+const v=allowed()&&r.bottom>0&&r.top<innerHeight?
+clamp((innerHeight*.5-(r.top+r.height*.5))*.025,-8,8):0;
+img.style.setProperty('--s22-parallax',v+'px');
+}
+}
+
+const stack=make('button','','Stacked project view');
+stack.type='button';
+stack.setAttribute('aria-pressed','false');
+controls.append(stack);
+const cards=$$('.work-card',grid);
+let stacked=false;
+
+function stackLayout(){
+if(!grid)return;
+const top=header.getBoundingClientRect().height+14;
+const c=getComputedStyle(document.body).backgroundColor;
+grid.style.setProperty('--s22-card-bg',c==='rgba(0, 0, 0, 0)'?'#f5f2ea':c);
+
+cards.forEach((card,i)=>{
+card.style.setProperty('--s22-layer',i+1);
+card.style.setProperty('--s22-stack-top',top+Math.min(i,5)*8+'px');
+card.classList.toggle('s22-sticky',
+stacked&&allowed()&&innerWidth>850&&
+!card.querySelector('details[open]')&&
+card.offsetHeight<innerHeight-top-75);
+});
+}
+
+stack.addEventListener('click',()=>{
+stacked=!stacked;
+grid.classList.toggle('s22-stack',stacked);
+stack.setAttribute('aria-pressed',String(stacked));
+stack.textContent=stacked?'Return to project grid':'Stacked project view';
+requestAnimationFrame(stackLayout);
+});
+
+grid.addEventListener('toggle',stackLayout,true);
+if('ResizeObserver'in window)new ResizeObserver(stackLayout).observe(grid);
+
+const scene=make('div','s22-constellation');
+const copy=make('div','s22-copy');
+copy.append(
+make('p','s22-kicker','A visual experiment / motion'),
+make('h3','','Connections in motion.'),
+make('p','','An abstract constellation of interconnected points. Move your cursor across the sphere to explore its depth. Illustrative, not economic data.')
+);
+
+const canvas=make('canvas','s22-canvas');
+canvas.setAttribute('aria-hidden','true');
+scene.append(copy,canvas);
+
+for(let n=0;n<2;n++){
+const g=make('div','s22-geometry'+(n?' s22-second':''));
+const cube=make('div','s22-cube');
+g.setAttribute('aria-hidden','true');
+for(let i=0;i<6;i++)cube.append(make('i'));
+g.append(cube);
+scene.append(g);
+}
+
+$('.lab-header',lab).after(scene);
+
+const ctx=canvas.getContext('2d'),N=112,points=[],edges=[];
+let cw=0,ch=0,visible=false,raf=0,angle=.38,ax=.23,px=0,py=0,last=0;
+
+for(let i=0;i<N;i++){
+const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y);
+const a=i*Math.PI*(3-Math.sqrt(5));
+points.push([r*Math.cos(a),y,r*Math.sin(a)]);
+}
+
+for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
+const a=points[i],b=points[j];
+if(Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<.36)
+edges.push([i,j]);
+}
+
+function size(){
+if(!ctx)return;
+const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+cw=r.width;ch=r.height;
+if(!cw||!ch)return;
+canvas.width=Math.round(cw*d);
+canvas.height=Math.round(ch*d);
+ctx.setTransform(d,0,0,d,0,0);
+draw();
+}
+
+function draw(){
+if(!ctx||!cw||!ch)return;
+ctx.clearRect(0,0,cw,ch);
+
+const cy=Math.cos(angle),sy=Math.sin(angle);
+const cx=Math.cos(ax),sx=Math.sin(ax);
+const radius=Math.min(cw,ch)*.39;
+
+const p=points.map(([x,y,z])=>{
+const xx=x*cy-z*sy,zz=x*sy+z*cy;
+const yy=y*cx-zz*sx,z2=y*sx+zz*cx;
+const k=3.4/(3.4-z2);
+return[cw/2+xx*radius*k,ch/2+yy*radius*k,z2,k];
+});
+
+for(const[i,j]of edges){
+const a=p[i],b=p[j];
+ctx.strokeStyle=`rgba(212,178,108,${.10+.24*(a[2]+b[2]+2)/4})`;
+ctx.lineWidth=.7;
+ctx.beginPath();
+ctx.moveTo(a[0],a[1]);
+ctx.lineTo(b[0],b[1]);
+ctx.stroke();
+}
+
+p.sort((a,b)=>a[2]-b[2]);
+for(const[x,y,z,k]of p){
+ctx.fillStyle=`rgba(248,217,145,${.32+.62*(z+1)/2})`;
+ctx.beginPath();
+ctx.arc(x,y,Math.max(.8,1.7*k),0,Math.PI*2);
+ctx.fill();
+}
+}
+
+function loop(t){
+raf=0;
+if(!allowed()||!visible)return;
+const dt=Math.min(40,last?t-last:16);
+last=t;
+angle+=dt*(.00030+px*.00024);
+ax+=(.23+py*.65-ax)*.045;
+draw();
+raf=requestAnimationFrame(loop);
+}
+
+function syncScene(){
+const playing=allowed()&&visible;
+scene.classList.toggle('s22-playing',playing);
+if(playing&&!raf){last=0;raf=requestAnimationFrame(loop);}
+if(!playing&&raf){cancelAnimationFrame(raf);raf=0;}
+}
+
+canvas.addEventListener('pointermove',e=>{
+if(!fine.matches||!allowed())return;
+const r=canvas.getBoundingClientRect();
+px=clamp((e.clientX-r.left)/r.width*2-1,-1,1);
+py=clamp((e.clientY-r.top)/r.height*2-1,-1,1);
+});
+
+canvas.addEventListener('pointerleave',()=>{px=0;py=0;});
+
+if('ResizeObserver'in window)new ResizeObserver(size).observe(canvas);
+else addEventListener('resize',size);
+
+if('IntersectionObserver'in window)
+new IntersectionObserver(([e])=>{
+visible=e.isIntersecting;syncScene();
+}).observe(scene);
+else visible=true;
+
+function sync(){
+if(!allowed()){cancel();requested=null;}
+pause.textContent=paused?'Play new motion':'Pause new motion';
+pause.setAttribute('aria-pressed',String(paused));
+pause.disabled=reduce.matches;
+select.disabled=reduce.matches;
+syncScene();
+stackLayout();
+parallax();
+}
+
+pause.addEventListener('click',()=>{paused=!paused;sync();});
+select.addEventListener('change',()=>{
+mode=select.value;cancel();requested=null;
+});
+reduce.addEventListener('change',sync);
+document.addEventListener('visibilitychange',sync);
+$('#theme-toggle')?.addEventListener('click',()=>requestAnimationFrame(stackLayout));
+
+active=current();
+syncIndicator(active);
+size();
+sync();
+})();
+</script>
 </body>
 </html>
